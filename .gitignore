@@ -1,0 +1,22 @@
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/ml/checkpoints/history/
+backend/ml/checkpoints/*.tmp
+# node
+frontend/node_modules/
+frontend/dist/
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+datasets_raw/
+# large / regenerable data (rebuild with the importers in backend/ml/import_*.py)
+backend/data/dataset/
+backend/ml/checkpoints/experiments/
+backend/ml/checkpoints/words_*.pt
+# local secrets / env
+.env
+.env.*
+*.log

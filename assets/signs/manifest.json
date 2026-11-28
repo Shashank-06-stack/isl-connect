@@ -1,0 +1,2693 @@
+{
+  "format": "isl-sign-manifest",
+  "version": 1,
+  "signs": {
+    "_DEMO_FORMAT": {
+      "type": "skeletal",
+      "file": "skeletal/_DEMO_FORMAT.json",
+      "verified": false,
+      "description": "Synthetic format demonstration for testing the avatar player. NOT an ISL sign.",
+      "source": "synthetic",
+      "author": "ISL Connect"
+    },
+    "ACTOR": {
+      "type": "skeletal",
+      "file": "skeletal/ACTOR.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:47"
+    },
+    "ADULT": {
+      "type": "skeletal",
+      "file": "skeletal/ADULT.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:47"
+    },
+    "AFTERNOON": {
+      "type": "skeletal",
+      "file": "skeletal/AFTERNOON.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:47"
+    },
+    "ALIVE": {
+      "type": "skeletal",
+      "file": "skeletal/ALIVE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:47"
+    },
+    "ALRIGHT": {
+      "type": "skeletal",
+      "file": "skeletal/ALRIGHT.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:47"
+    },
+    "ANIMAL": {
+      "type": "skeletal",
+      "file": "skeletal/ANIMAL.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:47"
+    },
+    "ARTIST": {
+      "type": "skeletal",
+      "file": "skeletal/ARTIST.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:47"
+    },
+    "ATTACK": {
+      "type": "skeletal",
+      "file": "skeletal/ATTACK.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:47"
+    },
+    "AUTHOR": {
+      "type": "skeletal",
+      "file": "skeletal/AUTHOR.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:48"
+    },
+    "BABY": {
+      "type": "skeletal",
+      "file": "skeletal/BABY.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:48"
+    },
+    "BAD": {
+      "type": "skeletal",
+      "file": "skeletal/BAD.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:48"
+    },
+    "BAG": {
+      "type": "skeletal",
+      "file": "skeletal/BAG.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:48"
+    },
+    "BALL": {
+      "type": "skeletal",
+      "file": "skeletal/BALL.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:48"
+    },
+    "BANK": {
+      "type": "skeletal",
+      "file": "skeletal/BANK.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:48"
+    },
+    "BATHROOM": {
+      "type": "skeletal",
+      "file": "skeletal/BATHROOM.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:48"
+    },
+    "BEAUTIFUL": {
+      "type": "skeletal",
+      "file": "skeletal/BEAUTIFUL.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:48"
+    },
+    "BED": {
+      "type": "skeletal",
+      "file": "skeletal/BED.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:48"
+    },
+    "BEDROOM": {
+      "type": "skeletal",
+      "file": "skeletal/BEDROOM.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:49"
+    },
+    "BICYCLE": {
+      "type": "skeletal",
+      "file": "skeletal/BICYCLE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:49"
+    },
+    "BIG-LARGE": {
+      "type": "skeletal",
+      "file": "skeletal/BIG-LARGE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:49"
+    },
+    "BILL": {
+      "type": "skeletal",
+      "file": "skeletal/BILL.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:49"
+    },
+    "BIRD": {
+      "type": "skeletal",
+      "file": "skeletal/BIRD.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:49"
+    },
+    "BLACK": {
+      "type": "skeletal",
+      "file": "skeletal/BLACK.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:49"
+    },
+    "BLIND": {
+      "type": "skeletal",
+      "file": "skeletal/BLIND.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:49"
+    },
+    "BLUE": {
+      "type": "skeletal",
+      "file": "skeletal/BLUE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:49"
+    },
+    "BOAT": {
+      "type": "skeletal",
+      "file": "skeletal/BOAT.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:49"
+    },
+    "BOOK": {
+      "type": "skeletal",
+      "file": "skeletal/BOOK.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:50"
+    },
+    "BOX": {
+      "type": "skeletal",
+      "file": "skeletal/BOX.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:50"
+    },
+    "BOY": {
+      "type": "skeletal",
+      "file": "skeletal/BOY.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:50"
+    },
+    "BROTHER": {
+      "type": "skeletal",
+      "file": "skeletal/BROTHER.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:50"
+    },
+    "BROWN": {
+      "type": "skeletal",
+      "file": "skeletal/BROWN.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:50"
+    },
+    "BUS": {
+      "type": "skeletal",
+      "file": "skeletal/BUS.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:50"
+    },
+    "CAMERA": {
+      "type": "skeletal",
+      "file": "skeletal/CAMERA.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:50"
+    },
+    "CAR": {
+      "type": "skeletal",
+      "file": "skeletal/CAR.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:50"
+    },
+    "CARD": {
+      "type": "skeletal",
+      "file": "skeletal/CARD.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:50"
+    },
+    "CAT": {
+      "type": "skeletal",
+      "file": "skeletal/CAT.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:50"
+    },
+    "CELL-PHONE": {
+      "type": "skeletal",
+      "file": "skeletal/CELL-PHONE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:51"
+    },
+    "CHAIR": {
+      "type": "skeletal",
+      "file": "skeletal/CHAIR.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:51"
+    },
+    "CHEAP": {
+      "type": "skeletal",
+      "file": "skeletal/CHEAP.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:51"
+    },
+    "CHILD": {
+      "type": "skeletal",
+      "file": "skeletal/CHILD.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:51"
+    },
+    "CITY": {
+      "type": "skeletal",
+      "file": "skeletal/CITY.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:51"
+    },
+    "CLEAN": {
+      "type": "skeletal",
+      "file": "skeletal/CLEAN.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:51"
+    },
+    "CLOCK": {
+      "type": "skeletal",
+      "file": "skeletal/CLOCK.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:51"
+    },
+    "CLOTHING": {
+      "type": "skeletal",
+      "file": "skeletal/CLOTHING.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:51"
+    },
+    "COLD": {
+      "type": "skeletal",
+      "file": "skeletal/COLD.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:51"
+    },
+    "COLOUR": {
+      "type": "skeletal",
+      "file": "skeletal/COLOUR.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:51"
+    },
+    "COMPUTER": {
+      "type": "skeletal",
+      "file": "skeletal/COMPUTER.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:52"
+    },
+    "COOL": {
+      "type": "skeletal",
+      "file": "skeletal/COOL.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:52"
+    },
+    "COURT": {
+      "type": "skeletal",
+      "file": "skeletal/COURT.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:52"
+    },
+    "COW": {
+      "type": "skeletal",
+      "file": "skeletal/COW.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:52"
+    },
+    "CROWD": {
+      "type": "skeletal",
+      "file": "skeletal/CROWD.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:52"
+    },
+    "CURVED": {
+      "type": "skeletal",
+      "file": "skeletal/CURVED.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:52"
+    },
+    "DAUGHTER": {
+      "type": "skeletal",
+      "file": "skeletal/DAUGHTER.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:52"
+    },
+    "DEAD": {
+      "type": "skeletal",
+      "file": "skeletal/DEAD.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:52"
+    },
+    "DEAF": {
+      "type": "skeletal",
+      "file": "skeletal/DEAF.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:52"
+    },
+    "DEATH": {
+      "type": "skeletal",
+      "file": "skeletal/DEATH.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:52"
+    },
+    "DEEP": {
+      "type": "skeletal",
+      "file": "skeletal/DEEP.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:52"
+    },
+    "DIRTY": {
+      "type": "skeletal",
+      "file": "skeletal/DIRTY.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:53"
+    },
+    "DOCTOR": {
+      "type": "skeletal",
+      "file": "skeletal/DOCTOR.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:53"
+    },
+    "DOG": {
+      "type": "skeletal",
+      "file": "skeletal/DOG.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:53"
+    },
+    "DOOR": {
+      "type": "skeletal",
+      "file": "skeletal/DOOR.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:53"
+    },
+    "DREAM": {
+      "type": "skeletal",
+      "file": "skeletal/DREAM.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:53"
+    },
+    "DRESS": {
+      "type": "skeletal",
+      "file": "skeletal/DRESS.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:53"
+    },
+    "DRY": {
+      "type": "skeletal",
+      "file": "skeletal/DRY.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:53"
+    },
+    "ELECTION": {
+      "type": "skeletal",
+      "file": "skeletal/ELECTION.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:53"
+    },
+    "ENERGY": {
+      "type": "skeletal",
+      "file": "skeletal/ENERGY.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:53"
+    },
+    "EVENING": {
+      "type": "skeletal",
+      "file": "skeletal/EVENING.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:53"
+    },
+    "EX-MONSOON": {
+      "type": "skeletal",
+      "file": "skeletal/EX-MONSOON.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:53"
+    },
+    "EXERCISE": {
+      "type": "skeletal",
+      "file": "skeletal/EXERCISE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:54"
+    },
+    "EXPENSIVE": {
+      "type": "skeletal",
+      "file": "skeletal/EXPENSIVE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:54"
+    },
+    "FALL": {
+      "type": "skeletal",
+      "file": "skeletal/FALL.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:54"
+    },
+    "FAMILY": {
+      "type": "skeletal",
+      "file": "skeletal/FAMILY.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:54"
+    },
+    "FAMOUS": {
+      "type": "skeletal",
+      "file": "skeletal/FAMOUS.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:54"
+    },
+    "FAN": {
+      "type": "skeletal",
+      "file": "skeletal/FAN.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:54"
+    },
+    "FAST": {
+      "type": "skeletal",
+      "file": "skeletal/FAST.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:54"
+    },
+    "FATHER": {
+      "type": "skeletal",
+      "file": "skeletal/FATHER.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:54"
+    },
+    "FEMALE": {
+      "type": "skeletal",
+      "file": "skeletal/FEMALE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:54"
+    },
+    "FISH": {
+      "type": "skeletal",
+      "file": "skeletal/FISH.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:54"
+    },
+    "FLAT": {
+      "type": "skeletal",
+      "file": "skeletal/FLAT.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:55"
+    },
+    "FRIDAY": {
+      "type": "skeletal",
+      "file": "skeletal/FRIDAY.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:55"
+    },
+    "FRIEND": {
+      "type": "skeletal",
+      "file": "skeletal/FRIEND.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:55"
+    },
+    "GIFT": {
+      "type": "skeletal",
+      "file": "skeletal/GIFT.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:55"
+    },
+    "GIRL": {
+      "type": "skeletal",
+      "file": "skeletal/GIRL.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:55"
+    },
+    "GOD": {
+      "type": "skeletal",
+      "file": "skeletal/GOD.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:55"
+    },
+    "GOOD": {
+      "type": "skeletal",
+      "file": "skeletal/GOOD.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:55"
+    },
+    "GOOD-AFTERNOON": {
+      "type": "skeletal",
+      "file": "skeletal/GOOD-AFTERNOON.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:55"
+    },
+    "GOOD-EVENING": {
+      "type": "skeletal",
+      "file": "skeletal/GOOD-EVENING.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:55"
+    },
+    "GOOD-MORNING": {
+      "type": "skeletal",
+      "file": "skeletal/GOOD-MORNING.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:55"
+    },
+    "GOOD-NIGHT": {
+      "type": "skeletal",
+      "file": "skeletal/GOOD-NIGHT.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:56"
+    },
+    "GRANDFATHER": {
+      "type": "skeletal",
+      "file": "skeletal/GRANDFATHER.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:56"
+    },
+    "GRANDMOTHER": {
+      "type": "skeletal",
+      "file": "skeletal/GRANDMOTHER.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:56"
+    },
+    "GREEN": {
+      "type": "skeletal",
+      "file": "skeletal/GREEN.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:56"
+    },
+    "GREY": {
+      "type": "skeletal",
+      "file": "skeletal/GREY.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:56"
+    },
+    "GROUND": {
+      "type": "skeletal",
+      "file": "skeletal/GROUND.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:56"
+    },
+    "GUN": {
+      "type": "skeletal",
+      "file": "skeletal/GUN.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:56"
+    },
+    "HAPPY": {
+      "type": "skeletal",
+      "file": "skeletal/HAPPY.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:56"
+    },
+    "HARD": {
+      "type": "skeletal",
+      "file": "skeletal/HARD.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:56"
+    },
+    "HAT": {
+      "type": "skeletal",
+      "file": "skeletal/HAT.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:56"
+    },
+    "HE": {
+      "type": "skeletal",
+      "file": "skeletal/HE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:57"
+    },
+    "HEALTHY": {
+      "type": "skeletal",
+      "file": "skeletal/HEALTHY.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:57"
+    },
+    "HEAVY": {
+      "type": "skeletal",
+      "file": "skeletal/HEAVY.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:57"
+    },
+    "HELLO": {
+      "type": "skeletal",
+      "file": "skeletal/HELLO.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:57"
+    },
+    "HIGH": {
+      "type": "skeletal",
+      "file": "skeletal/HIGH.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:57"
+    },
+    "HORSE": {
+      "type": "skeletal",
+      "file": "skeletal/HORSE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:57"
+    },
+    "HOSPITAL": {
+      "type": "skeletal",
+      "file": "skeletal/HOSPITAL.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:57"
+    },
+    "HOT": {
+      "type": "skeletal",
+      "file": "skeletal/HOT.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:57"
+    },
+    "HOUR": {
+      "type": "skeletal",
+      "file": "skeletal/HOUR.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:57"
+    },
+    "HOUSE": {
+      "type": "skeletal",
+      "file": "skeletal/HOUSE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:58"
+    },
+    "HOW-ARE-YOU": {
+      "type": "skeletal",
+      "file": "skeletal/HOW-ARE-YOU.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:58"
+    },
+    "HUSBAND": {
+      "type": "skeletal",
+      "file": "skeletal/HUSBAND.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:58"
+    },
+    "I": {
+      "type": "skeletal",
+      "file": "skeletal/I.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:58"
+    },
+    "INDIA": {
+      "type": "skeletal",
+      "file": "skeletal/INDIA.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:58"
+    },
+    "IT": {
+      "type": "skeletal",
+      "file": "skeletal/IT.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:58"
+    },
+    "JOB": {
+      "type": "skeletal",
+      "file": "skeletal/JOB.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:58"
+    },
+    "KEY": {
+      "type": "skeletal",
+      "file": "skeletal/KEY.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:58"
+    },
+    "KING": {
+      "type": "skeletal",
+      "file": "skeletal/KING.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:59"
+    },
+    "KITCHEN": {
+      "type": "skeletal",
+      "file": "skeletal/KITCHEN.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:59"
+    },
+    "LAMP": {
+      "type": "skeletal",
+      "file": "skeletal/LAMP.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:59"
+    },
+    "LAPTOP": {
+      "type": "skeletal",
+      "file": "skeletal/LAPTOP.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:59"
+    },
+    "LAWYER": {
+      "type": "skeletal",
+      "file": "skeletal/LAWYER.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:59"
+    },
+    "LETTER": {
+      "type": "skeletal",
+      "file": "skeletal/LETTER.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:59"
+    },
+    "LIBRARY": {
+      "type": "skeletal",
+      "file": "skeletal/LIBRARY.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:59"
+    },
+    "LIGHT": {
+      "type": "skeletal",
+      "file": "skeletal/LIGHT.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:59"
+    },
+    "LOCATION": {
+      "type": "skeletal",
+      "file": "skeletal/LOCATION.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:59"
+    },
+    "LOCK": {
+      "type": "skeletal",
+      "file": "skeletal/LOCK.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:28:59"
+    },
+    "LONG": {
+      "type": "skeletal",
+      "file": "skeletal/LONG.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:00"
+    },
+    "LOOSE": {
+      "type": "skeletal",
+      "file": "skeletal/LOOSE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:00"
+    },
+    "LOUD": {
+      "type": "skeletal",
+      "file": "skeletal/LOUD.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:00"
+    },
+    "LOW": {
+      "type": "skeletal",
+      "file": "skeletal/LOW.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:00"
+    },
+    "MALE": {
+      "type": "skeletal",
+      "file": "skeletal/MALE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:00"
+    },
+    "MAN": {
+      "type": "skeletal",
+      "file": "skeletal/MAN.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:00"
+    },
+    "MANAGER": {
+      "type": "skeletal",
+      "file": "skeletal/MANAGER.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:00"
+    },
+    "MARKET": {
+      "type": "skeletal",
+      "file": "skeletal/MARKET.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:00"
+    },
+    "MARRIAGE": {
+      "type": "skeletal",
+      "file": "skeletal/MARRIAGE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:00"
+    },
+    "MEAN": {
+      "type": "skeletal",
+      "file": "skeletal/MEAN.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:01"
+    },
+    "MEDICINE": {
+      "type": "skeletal",
+      "file": "skeletal/MEDICINE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:01"
+    },
+    "MINUTE": {
+      "type": "skeletal",
+      "file": "skeletal/MINUTE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:01"
+    },
+    "MONDAY": {
+      "type": "skeletal",
+      "file": "skeletal/MONDAY.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:01"
+    },
+    "MONEY": {
+      "type": "skeletal",
+      "file": "skeletal/MONEY.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:01"
+    },
+    "MONTH": {
+      "type": "skeletal",
+      "file": "skeletal/MONTH.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:01"
+    },
+    "MORNING": {
+      "type": "skeletal",
+      "file": "skeletal/MORNING.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:01"
+    },
+    "MOTHER": {
+      "type": "skeletal",
+      "file": "skeletal/MOTHER.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:01"
+    },
+    "MOUSE": {
+      "type": "skeletal",
+      "file": "skeletal/MOUSE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:01"
+    },
+    "NARROW": {
+      "type": "skeletal",
+      "file": "skeletal/NARROW.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:02"
+    },
+    "NEIGHBOUR": {
+      "type": "skeletal",
+      "file": "skeletal/NEIGHBOUR.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:02"
+    },
+    "NEW": {
+      "type": "skeletal",
+      "file": "skeletal/NEW.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:02"
+    },
+    "NEWSPAPER": {
+      "type": "skeletal",
+      "file": "skeletal/NEWSPAPER.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:02"
+    },
+    "NICE": {
+      "type": "skeletal",
+      "file": "skeletal/NICE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:02"
+    },
+    "NIGHT": {
+      "type": "skeletal",
+      "file": "skeletal/NIGHT.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:02"
+    },
+    "OFFICE": {
+      "type": "skeletal",
+      "file": "skeletal/OFFICE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:02"
+    },
+    "OLD": {
+      "type": "skeletal",
+      "file": "skeletal/OLD.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:02"
+    },
+    "ORANGE": {
+      "type": "skeletal",
+      "file": "skeletal/ORANGE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:03"
+    },
+    "PAGE": {
+      "type": "skeletal",
+      "file": "skeletal/PAGE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:03"
+    },
+    "PAINT": {
+      "type": "skeletal",
+      "file": "skeletal/PAINT.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:03"
+    },
+    "PANT": {
+      "type": "skeletal",
+      "file": "skeletal/PANT.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:03"
+    },
+    "PAPER": {
+      "type": "skeletal",
+      "file": "skeletal/PAPER.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:03"
+    },
+    "PARENT": {
+      "type": "skeletal",
+      "file": "skeletal/PARENT.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:03"
+    },
+    "PARK": {
+      "type": "skeletal",
+      "file": "skeletal/PARK.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:03"
+    },
+    "PATIENT": {
+      "type": "skeletal",
+      "file": "skeletal/PATIENT.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:03"
+    },
+    "PEACE": {
+      "type": "skeletal",
+      "file": "skeletal/PEACE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:03"
+    },
+    "PEN": {
+      "type": "skeletal",
+      "file": "skeletal/PEN.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:03"
+    },
+    "PENCIL": {
+      "type": "skeletal",
+      "file": "skeletal/PENCIL.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:04"
+    },
+    "PHOTOGRAPH": {
+      "type": "skeletal",
+      "file": "skeletal/PHOTOGRAPH.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:04"
+    },
+    "PINK": {
+      "type": "skeletal",
+      "file": "skeletal/PINK.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:04"
+    },
+    "PLANE": {
+      "type": "skeletal",
+      "file": "skeletal/PLANE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:04"
+    },
+    "PLAYER": {
+      "type": "skeletal",
+      "file": "skeletal/PLAYER.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:04"
+    },
+    "PLEASED": {
+      "type": "skeletal",
+      "file": "skeletal/PLEASED.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:04"
+    },
+    "POCKET": {
+      "type": "skeletal",
+      "file": "skeletal/POCKET.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:04"
+    },
+    "POLICE": {
+      "type": "skeletal",
+      "file": "skeletal/POLICE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:04"
+    },
+    "POOR": {
+      "type": "skeletal",
+      "file": "skeletal/POOR.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:05"
+    },
+    "PRESIDENT": {
+      "type": "skeletal",
+      "file": "skeletal/PRESIDENT.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:05"
+    },
+    "PRICE": {
+      "type": "skeletal",
+      "file": "skeletal/PRICE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:05"
+    },
+    "PRIEST": {
+      "type": "skeletal",
+      "file": "skeletal/PRIEST.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:05"
+    },
+    "QUEEN": {
+      "type": "skeletal",
+      "file": "skeletal/QUEEN.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:05"
+    },
+    "QUIET": {
+      "type": "skeletal",
+      "file": "skeletal/QUIET.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:05"
+    },
+    "RACE-ETHNICITY": {
+      "type": "skeletal",
+      "file": "skeletal/RACE-ETHNICITY.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:05"
+    },
+    "RADIO": {
+      "type": "skeletal",
+      "file": "skeletal/RADIO.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:05"
+    },
+    "RED": {
+      "type": "skeletal",
+      "file": "skeletal/RED.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:05"
+    },
+    "RELIGION": {
+      "type": "skeletal",
+      "file": "skeletal/RELIGION.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:05"
+    },
+    "REPORTER": {
+      "type": "skeletal",
+      "file": "skeletal/REPORTER.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:06"
+    },
+    "RESTAURANT": {
+      "type": "skeletal",
+      "file": "skeletal/RESTAURANT.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:06"
+    },
+    "RICH": {
+      "type": "skeletal",
+      "file": "skeletal/RICH.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:06"
+    },
+    "RING": {
+      "type": "skeletal",
+      "file": "skeletal/RING.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:06"
+    },
+    "SAD": {
+      "type": "skeletal",
+      "file": "skeletal/SAD.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:06"
+    },
+    "SATURDAY": {
+      "type": "skeletal",
+      "file": "skeletal/SATURDAY.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:06"
+    },
+    "SCHOOL": {
+      "type": "skeletal",
+      "file": "skeletal/SCHOOL.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:06"
+    },
+    "SCIENCE": {
+      "type": "skeletal",
+      "file": "skeletal/SCIENCE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:06"
+    },
+    "SCREEN": {
+      "type": "skeletal",
+      "file": "skeletal/SCREEN.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:06"
+    },
+    "SEASON": {
+      "type": "skeletal",
+      "file": "skeletal/SEASON.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:06"
+    },
+    "SECOND": {
+      "type": "skeletal",
+      "file": "skeletal/SECOND.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:07"
+    },
+    "SECRETARY": {
+      "type": "skeletal",
+      "file": "skeletal/SECRETARY.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:07"
+    },
+    "SHALLOW": {
+      "type": "skeletal",
+      "file": "skeletal/SHALLOW.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:07"
+    },
+    "SHE": {
+      "type": "skeletal",
+      "file": "skeletal/SHE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:07"
+    },
+    "SHIRT": {
+      "type": "skeletal",
+      "file": "skeletal/SHIRT.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:07"
+    },
+    "SHOES": {
+      "type": "skeletal",
+      "file": "skeletal/SHOES.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:07"
+    },
+    "SHORT": {
+      "type": "skeletal",
+      "file": "skeletal/SHORT.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:07"
+    },
+    "SICK": {
+      "type": "skeletal",
+      "file": "skeletal/SICK.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:07"
+    },
+    "SIGN": {
+      "type": "skeletal",
+      "file": "skeletal/SIGN.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:07"
+    },
+    "SISTER": {
+      "type": "skeletal",
+      "file": "skeletal/SISTER.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:08"
+    },
+    "SKIRT": {
+      "type": "skeletal",
+      "file": "skeletal/SKIRT.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:08"
+    },
+    "SLOW": {
+      "type": "skeletal",
+      "file": "skeletal/SLOW.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:08"
+    },
+    "SMALL-LITTLE": {
+      "type": "skeletal",
+      "file": "skeletal/SMALL-LITTLE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:08"
+    },
+    "SOAP": {
+      "type": "skeletal",
+      "file": "skeletal/SOAP.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:08"
+    },
+    "SOFT": {
+      "type": "skeletal",
+      "file": "skeletal/SOFT.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:08"
+    },
+    "SOLDIER": {
+      "type": "skeletal",
+      "file": "skeletal/SOLDIER.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:08"
+    },
+    "SON": {
+      "type": "skeletal",
+      "file": "skeletal/SON.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:08"
+    },
+    "SPORT": {
+      "type": "skeletal",
+      "file": "skeletal/SPORT.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:08"
+    },
+    "SPRING": {
+      "type": "skeletal",
+      "file": "skeletal/SPRING.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:08"
+    },
+    "STORE-OR-SHOP": {
+      "type": "skeletal",
+      "file": "skeletal/STORE-OR-SHOP.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:08"
+    },
+    "STREET-OR-ROAD": {
+      "type": "skeletal",
+      "file": "skeletal/STREET-OR-ROAD.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:09"
+    },
+    "STRONG": {
+      "type": "skeletal",
+      "file": "skeletal/STRONG.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:09"
+    },
+    "STUDENT": {
+      "type": "skeletal",
+      "file": "skeletal/STUDENT.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:09"
+    },
+    "SUIT": {
+      "type": "skeletal",
+      "file": "skeletal/SUIT.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:09"
+    },
+    "SUMMER": {
+      "type": "skeletal",
+      "file": "skeletal/SUMMER.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:09"
+    },
+    "SUNDAY": {
+      "type": "skeletal",
+      "file": "skeletal/SUNDAY.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:09"
+    },
+    "T-SHIRT": {
+      "type": "skeletal",
+      "file": "skeletal/T-SHIRT.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:09"
+    },
+    "TABLE": {
+      "type": "skeletal",
+      "file": "skeletal/TABLE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:09"
+    },
+    "TALL": {
+      "type": "skeletal",
+      "file": "skeletal/TALL.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:09"
+    },
+    "TEACHER": {
+      "type": "skeletal",
+      "file": "skeletal/TEACHER.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:09"
+    },
+    "TEAM": {
+      "type": "skeletal",
+      "file": "skeletal/TEAM.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:10"
+    },
+    "TECHNOLOGY": {
+      "type": "skeletal",
+      "file": "skeletal/TECHNOLOGY.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:10"
+    },
+    "TELEPHONE": {
+      "type": "skeletal",
+      "file": "skeletal/TELEPHONE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:10"
+    },
+    "TELEVISION": {
+      "type": "skeletal",
+      "file": "skeletal/TELEVISION.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:10"
+    },
+    "TEMPLE": {
+      "type": "skeletal",
+      "file": "skeletal/TEMPLE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:10"
+    },
+    "THANK-YOU": {
+      "type": "skeletal",
+      "file": "skeletal/THANK-YOU.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:10"
+    },
+    "THEY": {
+      "type": "skeletal",
+      "file": "skeletal/THEY.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:10"
+    },
+    "THICK": {
+      "type": "skeletal",
+      "file": "skeletal/THICK.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:10"
+    },
+    "THIN": {
+      "type": "skeletal",
+      "file": "skeletal/THIN.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:10"
+    },
+    "THURSDAY": {
+      "type": "skeletal",
+      "file": "skeletal/THURSDAY.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:10"
+    },
+    "TIGHT": {
+      "type": "skeletal",
+      "file": "skeletal/TIGHT.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:10"
+    },
+    "TIME": {
+      "type": "skeletal",
+      "file": "skeletal/TIME.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:10"
+    },
+    "TODAY": {
+      "type": "skeletal",
+      "file": "skeletal/TODAY.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:11"
+    },
+    "TOMORROW": {
+      "type": "skeletal",
+      "file": "skeletal/TOMORROW.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:11"
+    },
+    "TOOL": {
+      "type": "skeletal",
+      "file": "skeletal/TOOL.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:11"
+    },
+    "TRAIN": {
+      "type": "skeletal",
+      "file": "skeletal/TRAIN.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:11"
+    },
+    "TRAIN-STATION": {
+      "type": "skeletal",
+      "file": "skeletal/TRAIN-STATION.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:11"
+    },
+    "TRAIN-TICKET": {
+      "type": "skeletal",
+      "file": "skeletal/TRAIN-TICKET.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:11"
+    },
+    "TRANSPORTATION": {
+      "type": "skeletal",
+      "file": "skeletal/TRANSPORTATION.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:11"
+    },
+    "TRUCK": {
+      "type": "skeletal",
+      "file": "skeletal/TRUCK.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:11"
+    },
+    "TUESDAY": {
+      "type": "skeletal",
+      "file": "skeletal/TUESDAY.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:11"
+    },
+    "UGLY": {
+      "type": "skeletal",
+      "file": "skeletal/UGLY.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:11"
+    },
+    "UNIVERSITY": {
+      "type": "skeletal",
+      "file": "skeletal/UNIVERSITY.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:12"
+    },
+    "WAITER": {
+      "type": "skeletal",
+      "file": "skeletal/WAITER.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:12"
+    },
+    "WAR": {
+      "type": "skeletal",
+      "file": "skeletal/WAR.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:12"
+    },
+    "WARM": {
+      "type": "skeletal",
+      "file": "skeletal/WARM.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:12"
+    },
+    "WE": {
+      "type": "skeletal",
+      "file": "skeletal/WE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:12"
+    },
+    "WEAK": {
+      "type": "skeletal",
+      "file": "skeletal/WEAK.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:12"
+    },
+    "WEDNESDAY": {
+      "type": "skeletal",
+      "file": "skeletal/WEDNESDAY.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:12"
+    },
+    "WEEK": {
+      "type": "skeletal",
+      "file": "skeletal/WEEK.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:12"
+    },
+    "WET": {
+      "type": "skeletal",
+      "file": "skeletal/WET.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:12"
+    },
+    "WHITE": {
+      "type": "skeletal",
+      "file": "skeletal/WHITE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:13"
+    },
+    "WIDE": {
+      "type": "skeletal",
+      "file": "skeletal/WIDE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:13"
+    },
+    "WIFE": {
+      "type": "skeletal",
+      "file": "skeletal/WIFE.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:13"
+    },
+    "WINDOW": {
+      "type": "skeletal",
+      "file": "skeletal/WINDOW.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:13"
+    },
+    "WINTER": {
+      "type": "skeletal",
+      "file": "skeletal/WINTER.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:13"
+    },
+    "WOMAN": {
+      "type": "skeletal",
+      "file": "skeletal/WOMAN.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:13"
+    },
+    "YEAR": {
+      "type": "skeletal",
+      "file": "skeletal/YEAR.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:13"
+    },
+    "YELLOW": {
+      "type": "skeletal",
+      "file": "skeletal/YELLOW.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:13"
+    },
+    "YESTERDAY": {
+      "type": "skeletal",
+      "file": "skeletal/YESTERDAY.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:13"
+    },
+    "YOU": {
+      "type": "skeletal",
+      "file": "skeletal/YOU.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:13"
+    },
+    "YOU-PLURAL": {
+      "type": "skeletal",
+      "file": "skeletal/YOU-PLURAL.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:14"
+    },
+    "YOUNG": {
+      "type": "skeletal",
+      "file": "skeletal/YOUNG.json",
+      "verified": false,
+      "description": "Real recording from the INCLUDE dataset",
+      "source": "public-dataset-recording",
+      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:14"
+    },
+    "0": {
+      "type": "skeletal",
+      "file": "skeletal/0.json",
+      "verified": false,
+      "description": "Captured from dataset sample 30174faa4dc1",
+      "source": "captured-landmarks",
+      "author": "",
+      "updated_at": "2026-11-28T19:16:09"
+    },
+    "1": {
+      "type": "skeletal",
+      "file": "skeletal/1.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:19"
+    },
+    "2": {
+      "type": "skeletal",
+      "file": "skeletal/2.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:19"
+    },
+    "3": {
+      "type": "skeletal",
+      "file": "skeletal/3.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:19"
+    },
+    "4": {
+      "type": "skeletal",
+      "file": "skeletal/4.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:19"
+    },
+    "5": {
+      "type": "skeletal",
+      "file": "skeletal/5.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:19"
+    },
+    "6": {
+      "type": "skeletal",
+      "file": "skeletal/6.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:19"
+    },
+    "7": {
+      "type": "skeletal",
+      "file": "skeletal/7.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:19"
+    },
+    "8": {
+      "type": "skeletal",
+      "file": "skeletal/8.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:20"
+    },
+    "9": {
+      "type": "skeletal",
+      "file": "skeletal/9.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:20"
+    },
+    "A": {
+      "type": "skeletal",
+      "file": "skeletal/A.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:20"
+    },
+    "B": {
+      "type": "skeletal",
+      "file": "skeletal/B.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:20"
+    },
+    "C": {
+      "type": "skeletal",
+      "file": "skeletal/C.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:20"
+    },
+    "D": {
+      "type": "skeletal",
+      "file": "skeletal/D.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:20"
+    },
+    "E": {
+      "type": "skeletal",
+      "file": "skeletal/E.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:20"
+    },
+    "F": {
+      "type": "skeletal",
+      "file": "skeletal/F.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:21"
+    },
+    "G": {
+      "type": "skeletal",
+      "file": "skeletal/G.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:21"
+    },
+    "H": {
+      "type": "skeletal",
+      "file": "skeletal/H.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:21"
+    },
+    "J": {
+      "type": "skeletal",
+      "file": "skeletal/J.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:21"
+    },
+    "K": {
+      "type": "skeletal",
+      "file": "skeletal/K.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:21"
+    },
+    "L": {
+      "type": "skeletal",
+      "file": "skeletal/L.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:21"
+    },
+    "M": {
+      "type": "skeletal",
+      "file": "skeletal/M.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:21"
+    },
+    "N": {
+      "type": "skeletal",
+      "file": "skeletal/N.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:21"
+    },
+    "O": {
+      "type": "skeletal",
+      "file": "skeletal/O.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:22"
+    },
+    "P": {
+      "type": "skeletal",
+      "file": "skeletal/P.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:22"
+    },
+    "Q": {
+      "type": "skeletal",
+      "file": "skeletal/Q.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:22"
+    },
+    "R": {
+      "type": "skeletal",
+      "file": "skeletal/R.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:22"
+    },
+    "S": {
+      "type": "skeletal",
+      "file": "skeletal/S.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:22"
+    },
+    "T": {
+      "type": "skeletal",
+      "file": "skeletal/T.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:22"
+    },
+    "U": {
+      "type": "skeletal",
+      "file": "skeletal/U.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:22"
+    },
+    "V": {
+      "type": "skeletal",
+      "file": "skeletal/V.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:23"
+    },
+    "W": {
+      "type": "skeletal",
+      "file": "skeletal/W.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:23"
+    },
+    "X": {
+      "type": "skeletal",
+      "file": "skeletal/X.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:23"
+    },
+    "Y": {
+      "type": "skeletal",
+      "file": "skeletal/Y.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:23"
+    },
+    "Z": {
+      "type": "skeletal",
+      "file": "skeletal/Z.json",
+      "verified": false,
+      "description": "Real hand shape from a fingerspelling photo dataset, shown on a chest-level body pose taken from an INCLUDE recording",
+      "source": "public-dataset-recording",
+      "author": "ISL fingerspelling dataset (Mendeley Data, CC BY 4.0)",
+      "updated_at": "2026-11-28T16:29:23"
+    }
+  },
+  "aliases": {
+    "STORE": "STORE-OR-SHOP",
+    "SHOP": "STORE-OR-SHOP",
+    "STREET": "STREET-OR-ROAD",
+    "ROAD": "STREET-OR-ROAD"
+  }
+}

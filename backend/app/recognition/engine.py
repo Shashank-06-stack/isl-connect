@@ -1,0 +1,227 @@
+"""Real-time continuous recognition engine.
+
+Consumes one raw landmark frame at a time and emits *committed* glosses - it never
+appends a label per frame. Pipeline:
+
+    frames ─► hand-presence segmentation ─► (a) isolated classifier on a sliding window
+                                              + probability smoothing
+                                              + confidence threshold
+                                              + stability requirement
+                                              + duplicate suppression
+                                         └► (b) CTC decoding of the whole segment
+                                              (multi-sign continuous recognition)
+
+Segments
+    A segment starts when a hand appears and ends after ``end_idle_frames`` frames without
+    hands (the signer lowers their hands). Within a segment several signs may be committed
+    when the signer moves continuously from one sign to the next.
+
+Modes
+    isolated  sliding-window classifier; commits each time a new sign is stably recognised.
+    ctc       BiLSTM/GRU-CTC model decodes the full segment into a gloss sequence; a live partial
+              hypothesis is shown while signing and committed when the segment ends.
+    auto      the isolated word model when it is loaded (far more accurate on single signs, and it commits
+              each sign as it is recognised), otherwise ctc.
+
+Labels starting with "_" (e.g. "_IDLE") are background classes and are never committed.
+"""
+from __future__ import annotations
+
+from collections import deque
+from dataclasses import asdict, dataclass, fields
+
+import numpy as np
+
+
+@dataclass
+class EngineConfig:
+    mode: str = "auto"                 # auto | isolated | ctc
+    confidence_threshold: float = 0.70
+    window_frames: int = 24            # frames fed to the isolated classifier (~1.6 s at 15 fps)
+    min_segment_frames: int = 6
+    end_idle_frames: int = 6           # frames without hands that end a segment
+    predict_every: int = 2             # run the classifier every n frames
+    smooth_window: int = 4             # number of predictions averaged
+    stable_predictions: int = 3        # consecutive identical smoothed tops required to commit
+    repeat_cooldown_frames: int = 25   # same label cannot be re-committed within a segment before this
+    max_segment_frames: int = 450
+    ctc_partial_every: int = 6
+    spelling: bool = False             # fingerspelling mode: use the hand-shape alphabet model
+
+    def update(self, data: dict):
+        names = {f.name: f.type for f in fields(self)}
+        for k, v in data.items():
+            if k in names and v is not None:
+                cur = getattr(self, k)
+                setattr(self, k, type(cur)(v))
+        self.confidence_threshold = float(min(max(self.confidence_threshold, 0.05), 0.99))
+        if self.mode not in ("auto", "isolated", "ctc"):
+            self.mode = "auto"
+        if isinstance(data.get("spelling"), bool):
+            self.spelling = data["spelling"]
+
+    def to_dict(self):
+        return asdict(self)
+
+
+class RecognitionEngine:
+    def __init__(self, isolated=None, ctc=None, config: EngineConfig | None = None, alphabet=None):
+        self.words = isolated
+        self.alphabet = alphabet
+        self.ctc = ctc
+        self.cfg = config or EngineConfig()
+        self.transcript: list[str] = []
+        self.aspect: float | None = None
+        self.reset()
+
+    # ------------------------------------------------------------------ state
+    def reset(self):
+        self.transcript = []
+        self.frame_idx = 0
+        self.last_commit_label = None
+        self.last_commit_frame = -10_000
+        self._end_segment()
+
+    def _end_segment(self):
+        self.active = False
+        self.segment: list[np.ndarray] = []
+        self.idle = 0
+        self.history: deque = deque(maxlen=max(1, self.cfg.smooth_window))
+        self.stable = 0
+        self.last_top = None
+        self.blocked_label = None  # label committed in this segment, blocked until a different sign appears
+        self.segment_commits = 0
+        self.partial: list[str] = []
+
+    def set_models(self, isolated, ctc, alphabet=None):
+        self.words, self.ctc, self.alphabet = isolated, ctc, alphabet
+
+    @property
+    def isolated(self):
+        """The active isolated classifier: alphabet model in fingerspelling mode, otherwise the word model."""
+        if self.cfg.spelling and self.alphabet:
+            return self.alphabet
+        return self.words or (self.alphabet if not self.ctc else None)
+
+    @property
+    def effective_mode(self) -> str | None:
+        if self.cfg.spelling:
+            return "isolated" if self.alphabet else None
+        m = self.cfg.mode
+        if m == "ctc" and self.ctc:
+            return "ctc"
+        if m == "isolated" and self.isolated:
+            return "isolated"
+        if m == "auto":
+            return "isolated" if self.isolated else ("ctc" if self.ctc else None)
+        return "isolated" if self.isolated else ("ctc" if self.ctc else None)
+
+    # ------------------------------------------------------------------ main
+    def step(self, raw: np.ndarray, hands_present: bool, aspect: float | None = None) -> dict:
+        """aspect = frame height / width; models trained with aspect correction use it to undo the
+        stretching between the camera's aspect ratio and the training videos'."""
+        self.frame_idx += 1
+        if aspect:
+            self.aspect = aspect
+        mode = self.effective_mode
+        commits: list[dict] = []
+        live = None
+        segment_ended = False
+
+        if hands_present:
+            self.idle = 0
+            if not self.active:
+                self._end_segment()
+                self.active = True
+            self.segment.append(raw)
+        elif self.active:
+            self.idle += 1
+            self.segment.append(raw)
+            if self.idle >= self.cfg.end_idle_frames:
+                commits += self._finalize(mode)
+                segment_ended = True
+
+        if self.active and len(self.segment) > self.cfg.max_segment_frames:
+            commits += self._finalize(mode)
+            segment_ended = True
+
+        if self.active and mode and len(self.segment) >= self.cfg.min_segment_frames:
+            if mode == "isolated" and self.frame_idx % self.cfg.predict_every == 0:
+                live, c = self._isolated_step()
+                commits += c
+            elif mode == "ctc" and self.frame_idx % self.cfg.ctc_partial_every == 0:
+                self.partial = [g for g, conf, *_ in self.ctc.decode(np.stack(self.segment), aspect=self.aspect) if not g.startswith("_")]
+
+        state = "no_model" if mode is None else ("signing" if self.active else "idle")
+        return {
+            "state": state,
+            "mode": mode,
+            "live": live,
+            "partial": self.partial if mode == "ctc" and self.active else [],
+            "commits": commits,
+            "segment_ended": segment_ended,
+            "segment_frames": len(self.segment) if self.active else 0,
+        }
+
+    # -------------------------------------------------------------- isolated
+    def _isolated_step(self):
+        window = np.stack(self.segment[-self.cfg.window_frames:])
+        probs = self.isolated.predict_proba(window, aspect=self.aspect)
+        self.history.append(probs)
+        smoothed = np.mean(self.history, axis=0)
+        label, conf, top = self.isolated.top(smoothed, 3)
+        if label == self.last_top:
+            self.stable += 1
+        else:
+            self.stable = 1
+            self.last_top = label
+        if (self.blocked_label and label != self.blocked_label and self.stable >= 2
+                and conf >= self.cfg.confidence_threshold * 0.6):
+            # a different sign (or a transition) is clearly being produced, so the
+            # previously committed sign may legitimately be repeated afterwards
+            self.blocked_label = None
+        commits = []
+        if (conf >= self.cfg.confidence_threshold and self.stable >= self.cfg.stable_predictions
+                and not self._is_duplicate(label)):
+            commits.append(self._commit(label, conf, "isolated"))
+            self.history.clear()
+            self.stable = 0
+        live = {"label": label, "confidence": round(conf, 4),
+                "top": [{"label": l, "confidence": round(c, 4)} for l, c in top],
+                "stable": self.stable, "background": label.startswith("_")}
+        return live, commits
+
+    def _is_duplicate(self, label: str) -> bool:
+        if label.startswith("_"):
+            return True
+        if label == self.blocked_label:
+            return (self.frame_idx - self.last_commit_frame) < self.cfg.repeat_cooldown_frames
+        return False
+
+    def _commit(self, label, conf, source):
+        self.transcript.append(label)
+        self.last_commit_label = label
+        self.last_commit_frame = self.frame_idx
+        self.blocked_label = label
+        self.segment_commits += 1
+        return {"gloss": label, "confidence": round(float(conf), 4), "source": source, "frame": self.frame_idx}
+
+    # --------------------------------------------------------------- segment end
+    def _finalize(self, mode):
+        seg = self.segment[: max(0, len(self.segment) - self.idle)] or self.segment
+        commits = []
+        if mode and len(seg) >= self.cfg.min_segment_frames:
+            arr = np.stack(seg)
+            if mode == "ctc":
+                for g, conf, *_ in self.ctc.decode(arr, aspect=self.aspect):
+                    if g.startswith("_"):
+                        continue
+                    if np.isnan(conf) or conf >= self.cfg.confidence_threshold * 0.85:
+                        commits.append(self._commit(g, 0.0 if np.isnan(conf) else conf, "ctc"))
+            elif self.segment_commits == 0:
+                # nothing committed while signing: classify the whole segment once
+                label, conf, _ = self.isolated.predict(arr)
+                if conf >= self.cfg.confidence_threshold and not label.startswith("_"):
+                    commits.append(self._commit(label, conf, "isolated-segment"))
+        self._end_segment()
+        return commits

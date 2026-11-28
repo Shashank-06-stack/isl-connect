@@ -1,0 +1,12 @@
+# ISL Connect backend (Python 3.10 recommended - MediaPipe wheels exist for 3.9-3.12)
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+pydantic>=2.5
+numpy>=1.24,<2.0
+opencv-python>=4.8
+mediapipe==0.10.21
+scikit-learn>=1.3
+matplotlib>=3.7          # optional: confusion-matrix PNGs in ml/reports
+# PyTorch (CPU build):  pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.1
