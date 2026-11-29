@@ -26,3 +26,4 @@ backend/data/access.json
 backend/data/tls/
 backend/data/bin/
 backend/data/public_url.txt
+backend/data/anthropic_api_key.txt

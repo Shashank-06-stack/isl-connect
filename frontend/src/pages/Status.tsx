@@ -323,7 +323,8 @@ export default function Status() {
                     </div>
                     {!s.demo && (
                       <button className={`tag ${s.verified ? 'tag-success' : 'tag-warning'} clickable`} onClick={() => toggleVerify(s)} title="Toggle verified">
-                        {s.verified ? <><BadgeCheck size={13} /> Verified</> : <><ShieldAlert size={13} /> Unverified</>}
+                        {s.verified ? <><BadgeCheck size={13} /> Verified</> : s.source === 'public-dataset-recording'
+                          ? <><Database size={13} /> Dataset recording · click to mark verified</> : <><ShieldAlert size={13} /> Unverified</>}
                       </button>
                     )}
                   </li>

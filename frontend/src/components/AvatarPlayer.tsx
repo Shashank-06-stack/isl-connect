@@ -1,4 +1,4 @@
-import { AlertTriangle, BadgeCheck, Pause, Play, RotateCcw, ShieldAlert, SkipBack, SkipForward } from 'lucide-react'
+import { AlertTriangle, BadgeCheck, Database, Pause, Play, RotateCcw, ShieldAlert, SkipBack, SkipForward } from 'lucide-react'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { loadSkeletal } from '../lib/api'
 import { animDuration, computeFraming, frameTimes, neutralFrame, sampleAnimation, trueProportions, type Framing } from '../lib/draw'
@@ -199,8 +199,10 @@ export default function AvatarPlayer({ items, autoPlay = true, onActiveItem }: P
 
         <div className="stage-top">
           {step?.asset && (step.asset.verified
-            ? <span className="tag tag-success"><BadgeCheck size={13} /> Verified</span>
-            : <span className="tag tag-warning" title="Not yet reviewed by an ISL signer"><ShieldAlert size={13} /> {step.asset.demo ? 'Format demo – not an ISL sign' : 'Unverified'}</span>)}
+            ? <span className="tag tag-success" title="Reviewed by an ISL signer"><BadgeCheck size={13} /> Verified</span>
+            : step.asset.source === 'public-dataset-recording' && !step.asset.demo
+              ? <span className="tag tag-info" title={`Real recording of a signer from ${step.asset.author || 'a public ISL dataset'}. Not yet reviewed by an ISL signer in this app.`}><Database size={13} /> Dataset recording</span>
+              : <span className="tag tag-warning" title="Not yet reviewed by an ISL signer"><ShieldAlert size={13} /> {step.asset.demo ? 'Format demo – not an ISL sign' : 'Unverified'}</span>)}
           <span className="row gap-sm">{kind !== 'video' && viewToggle}<span className="tag">{idx + 1} / {steps.length}</span></span>
         </div>
 

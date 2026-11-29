@@ -63,6 +63,19 @@ def load(force: bool = False):
             except Exception as exc:
                 _errors[key] = f"{spec}: {exc}"
                 traceback.print_exc()
+    # no explicit provider configured: use Claude when an Anthropic API key is available
+    if (_g2t is None or _t2g is None) and os.environ.get("ISL_NLP_DISABLE_AI") != "1":
+        try:
+            from . import claude_provider
+
+            if claude_provider.available():
+                if _g2t is None:
+                    _g2t = claude_provider.ClaudeGlossToText(lex)
+                if _t2g is None:
+                    _t2g = claude_provider.ClaudeTextToGloss(lex)
+        except Exception as exc:
+            _errors["claude"] = f"{type(exc).__name__}: {exc}"
+            traceback.print_exc()
     if _g2t is None:
         _g2t = RuleBasedGlossToText(lex)
     if _t2g is None:
