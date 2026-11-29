@@ -25,6 +25,10 @@ from ml.paths import BACKEND_DIR
 
 ACCESS_FILE = BACKEND_DIR / "data" / "access.json"
 LOCAL_HOSTS = {"127.0.0.1", "::1", "localhost"}
+# a tunnel (Cloudflare) or reverse proxy connects from this computer, so its requests look local;
+# these headers mark a request that really came from somewhere else
+PROXY_HEADERS = (b"cf-connecting-ip", b"cf-ray", b"x-forwarded-for", b"x-real-ip", b"forwarded")
+_global_failures: list[float] = []
 ACCESS_COOKIE, ADMIN_COOKIE = "isl_access", "isl_admin"
 _ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"  # no 0/O, 1/I/L
 _failures: dict[str, list[float]] = {}
@@ -76,21 +80,40 @@ def _cookies(headers) -> dict:
     return {k: m.value for k, m in jar.items()}
 
 
-def is_local(host: str | None) -> bool:
-    return (host or "") in LOCAL_HOSTS
+def _proxied(headers) -> bool:
+    return any(k.lower() in PROXY_HEADERS for k, _ in headers)
 
 
-def has_access(host: str | None, cookies: dict) -> bool:
-    return is_local(host) or _check("access", cookies.get(ACCESS_COOKIE))
+def is_local(host: str | None, headers=()) -> bool:
+    """True only for requests made on this computer itself (not through a tunnel or proxy)."""
+    return (host or "") in LOCAL_HOSTS and not _proxied(headers)
 
 
-def has_admin(host: str | None, cookies: dict) -> bool:
-    return is_local(host) or _check("admin", cookies.get(ADMIN_COOKIE))
+def client_id(host: str | None, headers=()) -> str:
+    """Best guess of the real client address, for rate limiting."""
+    for k, v in headers:
+        if k.lower() in (b"cf-connecting-ip", b"x-real-ip"):
+            return v.decode("latin-1")
+        if k.lower() == b"x-forwarded-for":
+            return v.decode("latin-1").split(",")[0].strip()
+    return host or "?"
+
+
+def has_access(host: str | None, cookies: dict, headers=()) -> bool:
+    return is_local(host, headers) or _check("access", cookies.get(ACCESS_COOKIE))
+
+
+def has_admin(host: str | None, cookies: dict, headers=()) -> bool:
+    return is_local(host, headers) or _check("admin", cookies.get(ADMIN_COOKIE))
+
+
+def request_headers(request: Request):
+    return request.scope.get("headers", [])
 
 
 def require_admin(request: Request):
     """FastAPI dependency for actions that delete data or change models."""
-    if not has_admin(request.client.host if request.client else None, dict(request.cookies)):
+    if not has_admin(request.client.host if request.client else None, dict(request.cookies), request_headers(request)):
         raise HTTPException(403, "This action needs the admin code. Sign in again at /login with the admin code, "
                                  "or use the computer that runs the server.")
 
@@ -125,14 +148,17 @@ def login_page(error: str = "", next_path: str = "/") -> str:
 
 
 def too_many_failures(host: str) -> bool:
+    """10 wrong codes per address, or 50 in total, within 10 minutes locks sign-in for a while."""
     now = time.time()
     recent = [t for t in _failures.get(host, []) if now - t < 600]
     _failures[host] = recent
-    return len(recent) >= 10
+    _global_failures[:] = [t for t in _global_failures if now - t < 600]
+    return len(recent) >= 10 or len(_global_failures) >= 50
 
 
 def record_failure(host: str):
     _failures.setdefault(host, []).append(time.time())
+    _global_failures.append(time.time())
 
 
 def tokens_for(code: str, admin: str) -> tuple[str | None, str | None, str]:
@@ -160,7 +186,8 @@ class AccessMiddleware:
             return await self.app(scope, receive, send)
         host = (scope.get("client") or (None,))[0]
         path = scope.get("path", "")
-        if is_local(host) or path in self.OPEN_PATHS or has_access(host, _cookies(scope.get("headers", []))):
+        headers = scope.get("headers", [])
+        if is_local(host, headers) or path in self.OPEN_PATHS or has_access(host, _cookies(headers), headers):
             return await self.app(scope, receive, send)
         if scope["type"] == "websocket":
             await send({"type": "websocket.close", "code": 4401})

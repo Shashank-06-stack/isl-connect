@@ -61,6 +61,11 @@ built UI at **http://127.0.0.1:8000**. On Windows, **`start.bat`** does both and
    *Private* network and allow Python through the firewall. Everyone's recordings go into one shared dataset, so
    they all improve the same model. Up to 4 cameras at once by default (`ISL_MAX_STREAMS`). New codes:
    `python run.py --lan --new-codes`. Codes and certificate live in `backend/data/` and are not committed.
+   **Share on the internet:** `python run.py --internet` does the same and also opens a free Cloudflare quick
+   tunnel (cloudflared is downloaded once to `backend/data/bin/`). It prints a public
+   `https://….trycloudflare.com` link that works from any network with no certificate warning; the link changes
+   on every restart. Requests through the tunnel are never treated as this computer, so visitors always need the
+   access code (and the admin code for admin actions). Wrong codes are rate-limited per visitor and overall.
    **Instant personal signs:** your own word recordings are matched directly against live signing as soon as they are
    saved, with no training. Signs that are not in the vocabulary can be added this way too.
    **Automatic fine-tune:** the server fine-tunes the word model every 24 hours (configurable on the System page) when

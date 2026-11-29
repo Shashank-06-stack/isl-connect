@@ -27,10 +27,11 @@ def health():
 
 @router.get("/whoami")
 def whoami(request: Request):
-    from ..security import has_admin, is_local
+    from ..security import has_admin, is_local, request_headers
 
     host = request.client.host if request.client else None
-    return {"local": is_local(host), "admin": has_admin(host, dict(request.cookies))}
+    h = request_headers(request)
+    return {"local": is_local(host, h), "admin": has_admin(host, dict(request.cookies), h)}
 
 
 @router.get("/status")

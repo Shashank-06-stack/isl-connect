@@ -53,7 +53,7 @@ def login_form(next: str = "/"):
 
 @app.post("/login", include_in_schema=False)
 async def login_submit(request: Request):
-    host = request.client.host if request.client else "?"
+    host = security.client_id(request.client.host if request.client else None, security.request_headers(request))
     form = security.parse_form(await request.body())
     nxt = form.get("next") or "/"
     if security.too_many_failures(host):
@@ -63,7 +63,8 @@ async def login_submit(request: Request):
         security.record_failure(host)
         return HTMLResponse(security.login_page(error, nxt), status_code=401)
     resp = RedirectResponse(nxt if nxt.startswith("/") and not nxt.startswith("//") else "/", status_code=303)
-    opts = dict(max_age=30 * 24 * 3600, httponly=True, samesite="lax", secure=request.url.scheme == "https")
+    https = request.url.scheme == "https" or request.headers.get("x-forwarded-proto") == "https"
+    opts = dict(max_age=30 * 24 * 3600, httponly=True, samesite="lax", secure=https)
     resp.set_cookie(security.ACCESS_COOKIE, access, **opts)
     if admin:
         resp.set_cookie(security.ADMIN_COOKIE, admin, **opts)

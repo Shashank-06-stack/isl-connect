@@ -24,3 +24,5 @@ backend/data/live_debug/
 backend/data/auto_finetune.json
 backend/data/access.json
 backend/data/tls/
+backend/data/bin/
+backend/data/public_url.txt

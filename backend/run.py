@@ -2,9 +2,11 @@
 
     python run.py                 # this computer only: http://127.0.0.1:8000
     python run.py --lan           # share on the local network (same Wi-Fi): https://<this-computer-IP>:8443
+    python run.py --internet      # also share on the internet through a free Cloudflare tunnel
     python run.py --lan --new-codes   # generate a new access code and admin code
 """
 import argparse
+import atexit
 import os
 import sys
 
@@ -18,9 +20,11 @@ if __name__ == "__main__":
     p.add_argument("--host", default=None, help="default 127.0.0.1, or 0.0.0.0 with --lan")
     p.add_argument("--port", type=int, default=None, help="default 8000, or 8443 with --lan")
     p.add_argument("--lan", action="store_true", help="share on the local network over HTTPS with an access code")
+    p.add_argument("--internet", action="store_true", help="--lan plus a public https link (Cloudflare tunnel)")
     p.add_argument("--new-codes", action="store_true", help="generate a new access code and admin code")
     p.add_argument("--reload", action="store_true")
     a = p.parse_args()
+    a.lan = a.lan or a.internet
     ssl = {}
     if a.lan:
         from app import security, tls
@@ -39,6 +43,16 @@ if __name__ == "__main__":
         print("\n   Browsers show a one-time 'not secure' warning (self-signed certificate):")
         print("   choose Advanced -> Continue / Proceed.")
         print(f"{line}\n", flush=True)
+        if a.internet:
+            from app import tunnel
+
+            def announce(url):
+                print(f"\n{line}\n ISL Connect is on the internet\n\n   Public link:  {url}\n"
+                      f"   Access code:  {c['access_code']}\n\n   Works from any network, no certificate warning."
+                      f"\n   The link changes every time the server restarts.\n{line}\n", flush=True)
+
+            tunnel.start(f"https://localhost:{port}", on_url=announce)
+            atexit.register(tunnel.stop)
     else:
         host, port = a.host or "127.0.0.1", a.port or 8000
     uvicorn.run("app.main:app", host=host, port=port, reload=a.reload, ws_max_size=8 * 1024 * 1024, **ssl)
