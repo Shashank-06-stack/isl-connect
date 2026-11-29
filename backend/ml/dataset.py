@@ -8,7 +8,7 @@ import torch
 from torch.utils.data import Dataset
 
 from . import data_store
-from .features import RAW_DIM, augment_raw, frames_to_features, mirror_raw, resample, trim_idle
+from .features import RAW_DIM, augment_raw, close_crop_raw, frames_to_features, mirror_raw, resample, trim_idle
 
 
 def load_records(categories) -> list[dict]:
@@ -29,7 +29,9 @@ def load_records(categories) -> list[dict]:
 class IsolatedSignDataset(Dataset):
     """One label per sequence. Sequences are trimmed and resampled to ``seq_len`` frames."""
 
-    def __init__(self, records, label_to_idx, seq_len=32, augment=False, seed=0, hand_only=False, mirror_prob=0.0):
+    def __init__(self, records, label_to_idx, seq_len=32, augment=False, seed=0, hand_only=False, mirror_prob=0.0,
+                 close_prob=0.0):
+        self.close_prob = close_prob
         self.hand_only = hand_only
         self.mirror_prob = mirror_prob
         self.records = records
@@ -48,6 +50,10 @@ class IsolatedSignDataset(Dataset):
             if self.mirror_prob and self.rng.random() < self.mirror_prob:
                 raw = mirror_raw(raw)
             raw = augment_raw(raw, self.rng)
+            if self.close_prob and not self.hand_only and self.rng.random() < self.close_prob:
+                cropped = trim_idle(close_crop_raw(raw, self.rng))
+                if len(cropped) >= 4:
+                    raw = cropped
             # random temporal crop keeping >= 80% of the sign
             if len(raw) > 10 and self.rng.random() < 0.5:
                 keep = int(len(raw) * self.rng.uniform(0.8, 1.0))

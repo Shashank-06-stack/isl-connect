@@ -28,6 +28,15 @@ from pathlib import Path as _Path
 
 LIVE_LOG_DIR = _Path(__file__).resolve().parents[2] / "data" / "live_debug"
 LIVE_LOG_MAX = 40
+
+
+def _framing(lm) -> str:
+    """How the signer is framed compared with the training videos (shoulders ~15-20% of a 4:3 frame).
+    "too_close" when the shoulders span more than 30% of the frame width, "no_body" when they are not seen."""
+    pose = lm.raw[:132].reshape(33, 4)
+    if pose[11, 3] < 0.5 or pose[12, 3] < 0.5:
+        return "no_body"
+    return "too_close" if abs(pose[11, 0] - pose[12, 0]) > 0.30 else "ok"
 from ..services import model_registry
 from ..vision import landmarks as vision
 
@@ -95,7 +104,7 @@ async def stream(ws: WebSocket):
             return {"type": "error", "message": "could not decode frame"}
         out = {"type": "frame", "landmarks": lm.to_overlay(),
                "hands": {"left": lm.left_hand is not None, "right": lm.right_hand is not None},
-               "pose": lm.pose is not None}
+               "pose": lm.pose is not None, "framing": _framing(lm)}
         if session["mode"] == "recognize":
             out.update(engine.step(lm.raw, lm.any_hand, lm.aspect))
             _log_live(out, lm)

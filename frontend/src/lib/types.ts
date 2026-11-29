@@ -27,6 +27,7 @@ export interface FrameMessage {
   landmarks: OverlayLandmarks
   hands: { left: boolean; right: boolean }
   pose: boolean
+  framing?: 'ok' | 'too_close' | 'no_body'
   state?: 'idle' | 'signing' | 'no_model'
   mode?: 'isolated' | 'ctc' | null
   live?: LivePrediction | null

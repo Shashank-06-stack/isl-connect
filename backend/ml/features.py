@@ -183,6 +183,41 @@ def mirror_raw(raw: np.ndarray) -> np.ndarray:
     rh *= pres[:, 1, None, None]
     return join_raw(pose, rh, lh)
 
+def close_crop_raw(raw: np.ndarray, rng: np.random.Generator, frame_h: float = 0.75) -> np.ndarray:
+    """Simulate a signer sitting close to a laptop webcam: zoom in on the upper body so the shoulders span
+    25-45% of the frame width, then drop what falls outside the frame (hands lowered to the sides
+    disappear, hips and elbows become invisible). Expects aspect-corrected landmarks (y in units of image
+    width); frame_h is the frame height in those units (0.75 for a 4:3 webcam)."""
+    raw = np.array(raw, dtype=np.float32, copy=True)
+    t = len(raw)
+    pose = raw[:, :POSE_DIM].reshape(t, POSE_N, 4)
+    hands = raw[:, POSE_DIM:].reshape(t, 2, HAND_N, 3)
+    ok = (pose[:, 11, 3] > 0.5) & (pose[:, 12, 3] > 0.5) & (pose[:, 0, 3] > 0.5)
+    if ok.sum() < 3:
+        return raw
+    sw = float(np.median(np.abs(pose[ok, 11, 0] - pose[ok, 12, 0])))
+    if sw < 1e-3:
+        return raw
+    z = rng.uniform(0.25, 0.45) / sw
+    cx = float(np.median((pose[ok, 11, 0] + pose[ok, 12, 0]) / 2)) + rng.normal(0, 0.03) / z
+    ny = float(np.median(pose[ok, 0, 1]))
+    nose_to = rng.uniform(0.2, 0.4) * frame_h          # where the nose lands in the frame
+    def tf(xy):
+        xy[..., 0] = (xy[..., 0] - cx) * z + 0.5
+        xy[..., 1] = (xy[..., 1] - ny) * z + nose_to
+    pres = np.abs(hands[..., :2]).sum(-1).sum(-1) > 0           # (t, 2)
+    tf(pose[..., :2])
+    hands_xy = hands[..., :2]
+    tf(hands_xy)
+    inside = lambda xy: (xy[..., 0] >= 0) & (xy[..., 0] <= 1) & (xy[..., 1] >= 0) & (xy[..., 1] <= frame_h)
+    pose[..., 3] = np.where(inside(pose[..., :2]), pose[..., 3], np.minimum(pose[..., 3], 0.05))
+    keep = pres & (inside(hands_xy).mean(-1) >= 0.7)            # MediaPipe loses a hand that is mostly out of view
+    hands *= keep[..., None, None]
+    raw[:, :POSE_DIM] = pose.reshape(t, -1)
+    raw[:, POSE_DIM:] = hands.reshape(t, -1)
+    return raw
+
+
 def augment_raw(raw: np.ndarray, rng: np.random.Generator, strength: float = 1.0) -> np.ndarray:
     """Geometric + temporal augmentation applied to a raw (T, 258) sequence."""
     raw = np.array(raw, dtype=np.float32, copy=True)

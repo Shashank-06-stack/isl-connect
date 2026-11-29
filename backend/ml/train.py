@@ -191,7 +191,8 @@ def train_isolated(args):
     if args.finetune:  # show the user's own takes more often than the replay sample
         train_recs = train_recs + [r for r in train_recs if _is_own(r)] * 2
     train_ds = IsolatedSignDataset(train_recs, l2i, args.seq_len, augment=True, seed=args.seed,
-                                   hand_only=args.hand_only, mirror_prob=args.mirror_prob)
+                                   hand_only=args.hand_only, mirror_prob=args.mirror_prob,
+                                   close_prob=args.close_prob if args.aspect_correct else 0.0)
     val_ds = IsolatedSignDataset(val_recs or train_recs, l2i, args.seq_len, augment=False, hand_only=args.hand_only)
     tl = DataLoader(train_ds, batch_size=args.batch, shuffle=True, num_workers=0, drop_last=len(train_ds) > args.batch)
     vl = DataLoader(val_ds, batch_size=args.batch, shuffle=False)
@@ -418,6 +419,8 @@ def main(argv=None):
     p.add_argument("--name", default=None, help="checkpoint name, e.g. 'alphabet' -> ml/checkpoints/alphabet.pt")
     p.add_argument("--output", default=None, help="checkpoint path (default ml/checkpoints/<task>.pt)")
     p.add_argument("--json-progress", action="store_true")
+    p.add_argument("--close-prob", type=float, default=0.0,
+                   help="probability of simulating a signer sitting close to the camera (needs aspect correction)")
     p.add_argument("--no-aspect-correct", dest="aspect_correct", action="store_false",
                    help="do not convert landmarks to true proportions (models trained before this option)")
     p.add_argument("--finetune", action="store_true",

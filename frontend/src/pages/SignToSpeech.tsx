@@ -38,6 +38,8 @@ export default function SignToSpeech() {
   })
   const [showSettings, setShowSettings] = useState(false)
   const [manual, setManual] = useState('')
+  const [framing, setFraming] = useState<'ok' | 'too_close' | 'no_body'>('ok')
+  const framingScore = useRef({ too_close: 0, no_body: 0 })
   const tts = useSpeechSynthesis()
   const pendingSpeak = useRef(false)
 
@@ -45,6 +47,11 @@ export default function SignToSpeech() {
     setLandmarks(m.landmarks)
     setHands({ left: m.hands.left, right: m.hands.right, pose: m.pose })
     setEngineState(m.state ?? 'idle')
+    // framing hint, smoothed so it does not flicker (shown after ~1 s, hidden after ~1 s)
+    const f = framingScore.current
+    f.too_close = Math.max(0, Math.min(20, f.too_close + (m.framing === 'too_close' ? 1 : -1)))
+    f.no_body = Math.max(0, Math.min(20, f.no_body + (m.framing === 'no_body' ? 1 : -1)))
+    setFraming(f.too_close > 10 ? 'too_close' : f.no_body > 10 ? 'no_body' : 'ok')
     if (m.live !== undefined) setLive(m.live ?? null)
     setPartial(m.partial ?? [])
     if (m.state === 'idle') setLive(null)
@@ -141,6 +148,15 @@ export default function SignToSpeech() {
                 <span className={`rec-state ${engineState}`}>{engineState === 'signing' ? 'Signing…' : engineState === 'no_model' ? 'Tracking only' : 'Ready'}</span>
               )}
             >
+              {cam.status === 'on' && (stream.engine?.spelling || framing !== 'ok') && (
+                <div className="cam-hint" role="status">
+                  {stream.engine?.spelling
+                    ? 'Fingerspelling mode is on: only letters A–Z are recognised'
+                    : framing === 'too_close'
+                      ? 'Move back: your waist and both hands (resting at your sides) should be in view'
+                      : 'Show your head and shoulders to the camera'}
+                </div>
+              )}
               {showCaptions && cam.status === 'on' && (
                 <>
                   {/* what the model currently sees (before it is committed) */}
