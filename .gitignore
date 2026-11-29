@@ -22,3 +22,5 @@ backend/ml/checkpoints/words_*.pt
 *.log
 backend/data/live_debug/
 backend/data/auto_finetune.json
+backend/data/access.json
+backend/data/tls/

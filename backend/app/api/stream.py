@@ -44,9 +44,17 @@ from ..vision import landmarks as vision
 router = APIRouter()
 
 
+MAX_STREAMS = int(__import__("os").environ.get("ISL_MAX_STREAMS", "4"))  # each camera costs ~1 CPU core
+
+
 @router.websocket("/ws/stream")
 async def stream(ws: WebSocket):
     await ws.accept()
+    if auto_finetune._active_streams >= MAX_STREAMS:
+        await ws.send_json({"type": "error", "message": f"The server is busy: {MAX_STREAMS} cameras are already "
+                                                        "connected. Try again in a minute."})
+        await ws.close()
+        return
     if vision.MEDIAPIPE_ERROR:
         await ws.send_json({"type": "error", "message": f"MediaPipe unavailable: {vision.MEDIAPIPE_ERROR}"})
         await ws.close()

@@ -21,6 +21,10 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   } catch {
     throw new ApiError(0, 'Cannot reach the backend. Is the server running on port 8000?')
   }
+  if (res.status === 401 && location.port !== '5173') {
+    // shared on the network and not signed in (or the access code changed): go to the sign-in page
+    location.href = `/login?next=${encodeURIComponent(location.pathname)}`
+  }
   if (!res.ok) {
     let msg = res.statusText
     try {

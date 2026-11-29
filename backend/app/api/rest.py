@@ -4,13 +4,14 @@ import platform
 import time
 
 import numpy as np
-from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, File, Form, HTTPException, UploadFile, Depends, Request
 from pydantic import BaseModel, Field
 
 from ml import data_store
 from ml.features import RAW_DIM
 from nlp import registry as nlp_registry
 
+from ..security import require_admin
 from ..services import auto_finetune, model_registry, sign_library, training_jobs
 from ..vision import landmarks as vision
 
@@ -22,6 +23,14 @@ STARTED = time.time()
 @router.get("/health")
 def health():
     return {"ok": True, "uptime_s": round(time.time() - STARTED, 1)}
+
+
+@router.get("/whoami")
+def whoami(request: Request):
+    from ..security import has_admin, is_local
+
+    host = request.client.host if request.client else None
+    return {"local": is_local(host), "admin": has_admin(host, dict(request.cookies))}
 
 
 @router.get("/status")
@@ -42,7 +51,7 @@ def status():
     }
 
 
-@router.post("/models/reload")
+@router.post("/models/reload", dependencies=[Depends(require_admin)])
 def reload_models():
     return model_registry.reload()
 
@@ -90,7 +99,7 @@ def dataset_add(sample: SampleIn):
     return {"sample": meta, "summary": data_store.summary(), "personal_samples": personal}
 
 
-@router.delete("/dataset/samples/{sample_id}")
+@router.delete("/dataset/samples/{sample_id}", dependencies=[Depends(require_admin)])
 def dataset_delete(sample_id: str):
     if not data_store.delete_sample(sample_id):
         raise HTTPException(404, "sample not found")
@@ -131,7 +140,7 @@ def text_to_gloss(body: TextIn):
             "missing": [p["gloss"] for p in playlist if p["status"] != "available"]}
 
 
-@router.post("/nlp/reload")
+@router.post("/nlp/reload", dependencies=[Depends(require_admin)])
 def nlp_reload():
     nlp_registry.load(force=True)
     return nlp_registry.status()
@@ -148,7 +157,7 @@ def signs_resolve(body: GlossIn):
     return {"playlist": sign_library.resolve([{"gloss": g, "kind": "sign"} for g in body.glosses])}
 
 
-@router.post("/signs/upload")
+@router.post("/signs/upload", dependencies=[Depends(require_admin)])
 async def signs_upload(gloss: str = Form(...), asset_type: str = Form(...), verified: bool = Form(False),
                        description: str = Form(""), source: str = Form(""), author: str = Form(""),
                        file: UploadFile = File(...)):
@@ -168,7 +177,7 @@ class FromSampleIn(BaseModel):
     description: str = ""
 
 
-@router.post("/signs/from-sample")
+@router.post("/signs/from-sample", dependencies=[Depends(require_admin)])
 def signs_from_sample(body: FromSampleIn):
     """Turn a recorded landmark sample into a skeletal animation asset (unverified until reviewed)."""
     import json
@@ -188,7 +197,7 @@ class VerifyIn(BaseModel):
     verified: bool
 
 
-@router.post("/signs/{gloss}/verify")
+@router.post("/signs/{gloss}/verify", dependencies=[Depends(require_admin)])
 def signs_verify(gloss: str, body: VerifyIn):
     r = sign_library.set_verified(gloss, body.verified)
     if not r:
@@ -196,7 +205,7 @@ def signs_verify(gloss: str, body: VerifyIn):
     return r
 
 
-@router.delete("/signs/{gloss}")
+@router.delete("/signs/{gloss}", dependencies=[Depends(require_admin)])
 def signs_delete(gloss: str, delete_file: bool = False):
     if not sign_library.remove(gloss, delete_file):
         raise HTTPException(404, "sign not in manifest")
@@ -212,7 +221,7 @@ class TrainIn(BaseModel):
     synthetic: int | None = 1500
 
 
-@router.post("/training/start")
+@router.post("/training/start", dependencies=[Depends(require_admin)])
 def training_start(body: TrainIn):
     if body.task not in ("isolated", "ctc", "alphabet", "finetune", "finetune_alphabet") or body.arch not in ("lstm", "gru", "transformer"):
         raise HTTPException(400, "invalid task or architecture")
@@ -229,7 +238,7 @@ def training_status():
     return training_jobs.status()
 
 
-@router.post("/training/stop")
+@router.post("/training/stop", dependencies=[Depends(require_admin)])
 def training_stop():
     return training_jobs.stop()
 
@@ -245,7 +254,7 @@ def training_auto():
     return auto_finetune.status()
 
 
-@router.post("/training/auto")
+@router.post("/training/auto", dependencies=[Depends(require_admin)])
 def training_auto_set(body: AutoFinetuneIn):
     auto_finetune.configure(body.enabled, body.interval_hours)
     if body.run_now:
