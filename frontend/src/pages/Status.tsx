@@ -119,6 +119,17 @@ export default function Status() {
   const hist = train?.history ?? []
   const lastEpoch = hist[hist.length - 1]
   const running = train?.state === 'running'
+  const ftJob = train && train.state !== 'idle' && (train.task === 'finetune' || train.task === 'finetune_alphabet') ? train : null
+  const ftMessages = (ftJob?.log ?? []).flatMap(l => {
+    try {
+      const e = JSON.parse(l)
+      if (e.event === 'info' && /accuracy on your held-out takes|fine-tuning .*own recordings|needs|no own/i.test(e.message)) {
+        return [String(e.message).replace(/^fine-tuning /, 'Fine-tuning ')]
+      }
+      if (e.event === 'error') return [String(e.message)]
+    } catch { /* plain text line */ }
+    return []
+  })
 
   return (
     <div className="page">
@@ -193,11 +204,21 @@ export default function Status() {
             </div>
             <div className="row gap-sm wrap mt-sm">
               <button className="btn primary" disabled={running || !m.torch || !m.isolated.exists || !((status.dataset.categories.word?.own ?? 0) + (status.dataset.categories.background?.own ?? 0))}
-                onClick={() => startFinetune('finetune')}><Zap size={16} /> Fine-tune words</button>
+                onClick={() => startFinetune('finetune')}><Zap size={16} /> {running && train?.task === 'finetune' ? `Fine-tuning… ${train.epoch ?? 0}/${train.epochs ?? 15}` : 'Fine-tune words'}</button>
               <button className="btn secondary" disabled={running || !m.torch || !m.alphabet.exists || !(status.dataset.categories.alphabet?.own ?? 0)}
                 onClick={() => startFinetune('finetune_alphabet')}><Zap size={16} /> Fine-tune fingerspelling</button>
             </div>
-            <p className="muted small mt-sm">Progress and the before / after accuracy on your held-out takes appear in the training panel below.</p>
+            {ftJob && (
+              <div className="mt-sm">
+                <Pill tone={ftJob.state === 'running' ? 'info' : ftJob.state === 'finished' ? 'success' : 'danger'}>
+                  {ftJob.state === 'running' ? `Fine-tuning · epoch ${ftJob.epoch ?? 0} of up to ${ftJob.epochs ?? 15}` : ftJob.state === 'finished' ? 'Done: the app now uses the updated model' : `Fine-tuning ${ftJob.state}`}
+                </Pill>
+                {ftJob.state === 'running' && <div className="bar mt-sm"><span style={{ width: `${((ftJob.epoch ?? 0) / (ftJob.epochs || 15)) * 100}%` }} /></div>}
+                {ftMessages.length > 0 && <ul className="muted small mt-sm">{ftMessages.map((t, i) => <li key={i}>{t}</li>)}</ul>}
+                {ftJob.error && <Banner tone="danger">{ftJob.error}</Banner>}
+              </div>
+            )}
+            {!ftJob && <p className="muted small mt-sm">Takes about 1–3 minutes. Your recordings already work without this (they are matched directly); fine-tuning makes recognition a little more robust.</p>}
           </Card>
 
           <Card title="Train a model" icon={<Play size={18} />} subtitle="Runs ml/train.py on the collected dataset in the background">
