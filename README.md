@@ -50,6 +50,14 @@ built UI at **http://127.0.0.1:8000**. On Windows, **`start.bat`** does both and
    forgotten), adds new signs automatically, reports accuracy on your held-out takes before/after, and backs up the
    previous model to `ml/checkpoints/experiments/<name>_before_finetune.pt`.
    CLI: `python -m ml.train --task isolated --finetune` (alphabet: add `--categories alphabet --name alphabet`).
+   The public dataset is not in the repository, so on a fresh install the replay sample comes from
+   `backend/ml/replay_pack.npz` (4 public recordings per sign, landmarks only, about 13 MB; rebuild it with
+   `python tools/build_replay_pack.py`).
+   **Instant personal signs:** your own word recordings are matched directly against live signing as soon as they are
+   saved, with no training. Signs that are not in the vocabulary can be added this way too.
+   **Automatic fine-tune:** the server fine-tunes the word model every 24 hours (configurable on the System page) when
+   you have recorded new signs since the last fine-tune, and waits while the camera is in use. Each computer that runs
+   the server does this with its own recordings; recordings and models are not shared between computers.
 3. **Sign to Speech**: start the camera and sign.
 4. **Speech to Sign**: type or speak. To add avatar animations, record a sign on the Dataset page and click 🎬, or upload
    video/skeletal assets on the System page. See [assets/signs/README.md](assets/signs/README.md).

@@ -97,6 +97,29 @@ def _apply_aspect(records, args):
     emit("info", message=f"aspect correction applied (height/width: count) {dict(seen)}")
 
 
+def _load_replay_pack(per_class: int, rng, skip_labels: set) -> list[dict]:
+    """Public recordings shipped in ml/replay_pack.npz (see tools/build_replay_pack.py)."""
+    path = Path(__file__).resolve().parent / "replay_pack.npz"
+    if not path.exists():
+        return []
+    import json as _json
+
+    with np.load(path) as z:
+        metas = _json.loads(str(z["meta"]))
+        by_label = {}
+        for m in metas:
+            if m["label"] not in skip_labels:
+                by_label.setdefault(m["label"], []).append(m)
+        out = []
+        for _lab, ms in sorted(by_label.items()):
+            rng.shuffle(ms)
+            for m in ms[:per_class]:
+                meta = {"id": f"pack-{m['key']}", "label": m["label"], "category": m["category"],
+                        "source": "import:replay-pack/" + m["source"].replace("import:", ""), "fps": m.get("fps")}
+                out.append({"raw": z[m["key"]].astype(np.float32), "meta": meta, "aspect": m.get("aspect")})
+    return out
+
+
 def _is_own(rec) -> bool:
     """the user's own recordings (Dataset Collection page) - everything not imported from a public dataset"""
     return not rec["meta"].get("source", "").startswith("import:")
@@ -129,6 +152,16 @@ def _finetune_setup(args, records, labels):
     for _lab, recs in sorted(by_label.items()):
         rng.shuffle(recs)
         replay += recs[: args.replay]
+    if len(by_label) < len(base["labels"]) // 2:
+        # fresh install: the public dataset is not here, use the replay pack shipped with the code
+        pack = _load_replay_pack(args.replay, rng, set(by_label))
+        if pack:
+            emit("info", message=f"public dataset not found locally: using {len(pack)} recordings from the replay pack")
+        replay += pack
+    if not replay:
+        emit("error", message="no public recordings available to mix in (replay pack missing), so fine-tuning "
+                              "would make the model forget the other signs; your recordings still work directly")
+        return None, records, labels
     labels = sorted(set(base["labels"]) | {r["meta"]["label"] for r in own + replay})
     new = sorted({r["meta"]["label"] for r in own} - set(base["labels"]))
     emit("info", message=f"fine-tuning {Path(args.init).name}: {len(own)} own recordings "
