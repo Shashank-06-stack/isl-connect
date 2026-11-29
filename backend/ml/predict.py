@@ -32,8 +32,10 @@ class IsolatedPredictor:
     def __init__(self, model, payload):
         self.model = model
         self.payload = payload
-        self.labels: list[str] = payload["labels"]
+        self.base_labels: list[str] = list(payload["labels"])
+        self.labels: list[str] = list(self.base_labels)
         self.seq_len: int = payload["seq_len"] or 32
+        self.personal = None  # (embeddings (n, d), label index per template (n,), n_extra_labels)
         self.hand_only: bool = bool(payload.get("train_args", {}).get("hand_only", False))
         self.aspect_correct: bool = bool(payload.get("train_args", {}).get("aspect_correct", False))
 
@@ -44,17 +46,73 @@ class IsolatedPredictor:
             raise ValueError(f"{path} is not an isolated-sign checkpoint")
         return cls(model, payload)
 
+    # ------------------------------------------------------------------ personal signs
+    # The signer's own recordings are used directly, without retraining: each recording is turned into an
+    # embedding (the classifier's penultimate layer) and live signs are matched against them. A close match
+    # pulls the prediction towards that sign; signs the model was never trained on can be added this way.
+    PERSONAL_LOW, PERSONAL_HIGH, PERSONAL_MAX_WEIGHT, PERSONAL_TEMP = 0.55, 0.80, 0.9, 0.05
+
     @torch.no_grad()
-    def predict_proba(self, raw: np.ndarray, trim: bool = True, aspect: float | None = None) -> np.ndarray:
-        """aspect = image height / width of the source (used only by models trained with aspect correction)"""
+    def _forward(self, raw: np.ndarray, trim: bool, aspect: float | None):
         raw = np.asarray(raw, np.float32)
         if self.aspect_correct and aspect:
             raw = correct_aspect(raw, aspect)
         if trim:
             raw = trim_idle(raw)
-        x = resample(frames_to_features(raw, self.hand_only), self.seq_len)
-        logits = self.model(torch.from_numpy(x)[None])
-        return torch.softmax(logits, dim=-1)[0].numpy()
+        x = torch.from_numpy(resample(frames_to_features(raw, self.hand_only), self.seq_len))[None]
+        m = self.model
+        if not hasattr(m, "attn"):  # other architectures: no embedding
+            return torch.softmax(m(x), dim=-1)[0].numpy(), None
+        h = m.encoder(x)
+        w = torch.softmax(m.attn(h).squeeze(-1), dim=1).unsqueeze(-1)
+        pooled = (h * w).sum(1)
+        z = m.head[:-2](pooled)
+        probs = torch.softmax(m.head[-2:](z), dim=-1)[0].numpy()
+        z = z[0].numpy()
+        return probs, z / (np.linalg.norm(z) + 1e-8)
+
+    def embed(self, raw: np.ndarray, aspect: float | None = None) -> np.ndarray | None:
+        return self._forward(raw, True, aspect)[1]
+
+    def set_personal(self, samples: list[tuple[str, np.ndarray, float | None]]):
+        """samples = [(label, raw, aspect)]: the signer's own recordings. Replaces the previous set."""
+        embs, idx, labels = [], [], list(self.base_labels)
+        for label, raw, aspect in samples:
+            e = self.embed(raw, aspect)
+            if e is None:
+                continue
+            if label not in labels:
+                labels.append(label)
+            embs.append(e)
+            idx.append(labels.index(label))
+        self.labels = labels
+        self.personal = (np.stack(embs), np.array(idx), len(labels) - len(self.base_labels)) if embs else None
+        return len(embs)
+
+    def predict_proba(self, raw: np.ndarray, trim: bool = True, aspect: float | None = None) -> np.ndarray:
+        """aspect = image height / width of the source (used only by models trained with aspect correction)"""
+        probs, z = self._forward(raw, trim, aspect)
+        personal = self.personal
+        if personal is None:
+            return probs
+        embs, idx, n_extra = personal
+        probs = np.concatenate([probs, np.zeros(n_extra, probs.dtype)])
+        if z is None:
+            return probs
+        sims = embs @ z
+        best = {}
+        for j, s in zip(idx, sims):
+            best[j] = max(best.get(j, -1.0), float(s))
+        keys = np.array(list(best))
+        vals = np.array([best[k] for k in keys])
+        top = float(vals.max())
+        w = float(np.clip((top - self.PERSONAL_LOW) / (self.PERSONAL_HIGH - self.PERSONAL_LOW), 0, 1)) * self.PERSONAL_MAX_WEIGHT
+        if w <= 0:
+            return probs
+        e = np.exp((vals - top) / self.PERSONAL_TEMP)
+        knn = np.zeros_like(probs)
+        knn[keys] = e / e.sum()
+        return (1 - w) * probs + w * knn
 
     def predict(self, raw, k: int = 3, aspect: float | None = None):
         probs = self.predict_proba(raw, aspect=aspect)
@@ -68,7 +126,9 @@ class IsolatedPredictor:
     def info(self):
         return {"kind": self.kind, "labels": self.labels, "arch": self.payload["model_config"]["arch"],
                 "trained_at": self.payload.get("trained_at"), "metrics": self.payload.get("metrics", {}),
-                "seq_len": self.seq_len, "hand_only": self.hand_only}
+                "seq_len": self.seq_len, "hand_only": self.hand_only,
+                "personal_samples": 0 if self.personal is None else int(len(self.personal[0])),
+                "personal_new_signs": [l for l in self.labels if l not in self.base_labels]}
 
 
 class CTCPredictor:

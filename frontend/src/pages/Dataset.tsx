@@ -107,7 +107,8 @@ export default function Dataset() {
     try {
       const r = await api.saveSample({ label: normLabel, category, fps: rec.fps, signer, frames: rec.frames, aspect: aspectRef.current })
       setSummary(r.summary)
-      setMessage({ tone: 'success', text: `Saved ${r.sample.label} · ${r.sample.num_frames} frames (${r.sample.duration_s}s)` })
+      setMessage({ tone: 'success', text: `Saved ${r.sample.label} · ${r.sample.num_frames} frames (${r.sample.duration_s}s)` +
+        (r.personal_samples ? ` · usable right away in Sign to Speech (${r.personal_samples} of your recordings loaded, no training needed)` : '') })
       setRecorded(null)
       if (browse === r.sample.label) api.samples(category, browse).then(x => setSamples(x.samples))
     } catch (e) {

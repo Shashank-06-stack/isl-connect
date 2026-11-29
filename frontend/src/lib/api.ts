@@ -52,7 +52,7 @@ export const api = {
   },
   sample: (id: string) => request<{ meta: SampleMeta; animation: SkeletalAnimation }>(`/api/dataset/samples/${id}`),
   saveSample: (body: { label: string; category: string; fps: number; signer: string; frames: number[][]; aspect?: number | null }) =>
-    post<{ sample: SampleMeta; summary: DatasetSummary }>('/api/dataset/samples', body),
+    post<{ sample: SampleMeta; summary: DatasetSummary; personal_samples?: number | null }>('/api/dataset/samples', body),
   deleteSample: (id: string) => request<{ summary: DatasetSummary }>(`/api/dataset/samples/${id}`, { method: 'DELETE' }),
 
   signs: () => request<{ signs: SignAsset[]; counts: Record<string, number>; error: string | null; asset_dir: string }>('/api/signs'),

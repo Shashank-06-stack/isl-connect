@@ -39,7 +39,29 @@ def reload():
                     _state["errors"][key] = f"{type(exc).__name__}: {exc}"
                     traceback.print_exc()
         _state["version"] += 1
+    refresh_personal()
     return status()
+
+
+def refresh_personal() -> int:
+    """Load the signer's own word recordings into the word model as personal signs (no retraining).
+    Called on start-up / reload and whenever a recording is added or deleted."""
+    m = _state.get("isolated")
+    if m is None or not hasattr(m, "set_personal"):
+        return 0
+    try:
+        from ml import data_store
+
+        samples = []
+        for meta in data_store.list_samples("word"):
+            if str(meta.get("source", "")).startswith("import:"):
+                continue
+            raw, _ = data_store.load_sample(meta["id"])
+            samples.append((meta["label"], raw, data_store.sample_aspect(meta, raw)))
+        return m.set_personal(samples)
+    except Exception:
+        traceback.print_exc()
+        return 0
 
 
 def models():

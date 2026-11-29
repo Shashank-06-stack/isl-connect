@@ -86,13 +86,15 @@ def dataset_add(sample: SampleIn):
                                       aspect=sample.aspect)
     except ValueError as exc:
         raise HTTPException(400, str(exc))
-    return {"sample": meta, "summary": data_store.summary()}
+    personal = model_registry.refresh_personal() if sample.category == "word" else None
+    return {"sample": meta, "summary": data_store.summary(), "personal_samples": personal}
 
 
 @router.delete("/dataset/samples/{sample_id}")
 def dataset_delete(sample_id: str):
     if not data_store.delete_sample(sample_id):
         raise HTTPException(404, "sample not found")
+    model_registry.refresh_personal()
     return {"deleted": sample_id, "summary": data_store.summary()}
 
 
