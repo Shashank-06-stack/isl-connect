@@ -21,3 +21,4 @@ backend/ml/checkpoints/words_*.pt
 .env.*
 *.log
 backend/data/live_debug/
+backend/data/auto_finetune.json

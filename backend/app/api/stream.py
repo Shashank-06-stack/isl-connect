@@ -24,6 +24,7 @@ import time
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 
 from ..recognition.engine import EngineConfig, RecognitionEngine
+from ..services import auto_finetune
 from pathlib import Path as _Path
 
 LIVE_LOG_DIR = _Path(__file__).resolve().parents[2] / "data" / "live_debug"
@@ -58,6 +59,7 @@ async def stream(ws: WebSocket):
         return
 
     iso, ctc, alpha = model_registry.models()
+    auto_finetune.stream_opened()  # automatic fine-tuning waits while the camera is in use
     engine = RecognitionEngine(iso, ctc, EngineConfig(), alphabet=alpha)
     model_version = model_registry.version()
     session = {"mode": "recognize", "include_raw": False}
@@ -148,4 +150,5 @@ async def stream(ws: WebSocket):
     except RuntimeError:
         pass  # socket closed while sending
     finally:
+        auto_finetune.stream_closed()
         extractor.close()

@@ -11,7 +11,7 @@ from ml import data_store
 from ml.features import RAW_DIM
 from nlp import registry as nlp_registry
 
-from ..services import model_registry, sign_library, training_jobs
+from ..services import auto_finetune, model_registry, sign_library, training_jobs
 from ..vision import landmarks as vision
 
 router = APIRouter(prefix="/api")
@@ -232,3 +232,22 @@ def training_status():
 @router.post("/training/stop")
 def training_stop():
     return training_jobs.stop()
+
+
+class AutoFinetuneIn(BaseModel):
+    enabled: bool | None = None
+    interval_hours: float | None = Field(None, ge=1, le=720)
+    run_now: bool = False
+
+
+@router.get("/training/auto")
+def training_auto():
+    return auto_finetune.status()
+
+
+@router.post("/training/auto")
+def training_auto_set(body: AutoFinetuneIn):
+    auto_finetune.configure(body.enabled, body.interval_hours)
+    if body.run_now:
+        auto_finetune.check(force=True)
+    return auto_finetune.status()

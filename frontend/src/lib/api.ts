@@ -1,6 +1,6 @@
 import type {
   DatasetSummary, GlossToTextResult, PlaylistItem, SampleMeta, SignAsset, SkeletalAnimation,
-  SystemStatus, TextToGlossResult, TrainingStatus,
+  SystemStatus, TextToGlossResult, TrainingStatus, AutoFinetuneStatus,
 } from './types'
 
 export class ApiError extends Error {
@@ -65,6 +65,9 @@ export const api = {
     post<TrainingStatus>('/api/training/start', body),
   trainingStatus: () => request<TrainingStatus>('/api/training/status'),
   trainingStop: () => post<TrainingStatus>('/api/training/stop', {}),
+  autoFinetune: () => request<AutoFinetuneStatus>('/api/training/auto'),
+  setAutoFinetune: (body: { enabled?: boolean; interval_hours?: number; run_now?: boolean }) =>
+    post<AutoFinetuneStatus>('/api/training/auto', body),
 }
 
 const animCache = new Map<string, Promise<SkeletalAnimation>>()

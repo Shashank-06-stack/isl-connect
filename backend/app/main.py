@@ -20,7 +20,7 @@ from ml.paths import FRONTEND_DIST, SIGN_ASSETS_DIR  # noqa: E402
 from nlp import registry as nlp_registry  # noqa: E402
 
 from .api import rest, stream  # noqa: E402
-from .services import model_registry  # noqa: E402
+from .services import auto_finetune, model_registry  # noqa: E402
 
 
 @asynccontextmanager
@@ -31,7 +31,9 @@ async def lifespan(_app: FastAPI):
     print(f"[ISL Connect] torch={st['torch']}  isolated={st['isolated']['loaded']}  ctc={st['ctc']['loaded']}")
     if not st["any_loaded"]:
         print("[ISL Connect] Recognition model not trained yet. Please collect data and train the model.")
+    auto_finetune.start_scheduler()
     yield
+    auto_finetune.stop_scheduler()
 
 
 app = FastAPI(title="ISL Connect API", version="1.0.0", lifespan=lifespan)

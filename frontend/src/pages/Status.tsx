@@ -7,7 +7,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useSystem } from '../App'
 import { Banner, Card, Empty, Pill } from '../components/ui'
 import { api } from '../lib/api'
-import type { ModelInfo, SignAsset, TrainingStatus } from '../lib/types'
+import type { AutoFinetuneStatus, ModelInfo, SignAsset, TrainingStatus } from '../lib/types'
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return <div className="kv"><span className="kv-k">{label}</span><span className="kv-v">{children}</span></div>
@@ -40,6 +40,7 @@ export default function Status() {
   const [camPerm, setCamPerm] = useState<string>('unknown')
   const [camCount, setCamCount] = useState<number | null>(null)
   const [train, setTrain] = useState<TrainingStatus | null>(null)
+  const [auto, setAuto] = useState<AutoFinetuneStatus | null>(null)
   const [task, setTask] = useState<'isolated' | 'ctc' | 'alphabet'>('isolated')
   const [arch, setArch] = useState('lstm')
   const [epochs, setEpochs] = useState(80)
@@ -67,6 +68,11 @@ export default function Status() {
     return () => clearInterval(id)
   }, [pollTraining, train?.state])
   useEffect(() => { if (train?.state === 'finished') refresh() }, [train?.state, refresh])
+  useEffect(() => { api.autoFinetune().then(setAuto).catch(() => undefined) }, [train?.state])
+  const updateAuto = (body: { enabled?: boolean; interval_hours?: number; run_now?: boolean }) =>
+    api.setAutoFinetune(body).then(a => { setAuto(a); if (body.run_now) pollTraining() }).catch(e => setMsg({ tone: 'danger', text: (e as Error).message }))
+  const when = (t: number | null | undefined) => t ? new Date(t * 1000).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : 'never'
+
 
   const startTraining = async () => {
     setMsg(null)
@@ -216,6 +222,29 @@ export default function Status() {
                 {ftJob.state === 'running' && <div className="bar mt-sm"><span style={{ width: `${((ftJob.epoch ?? 0) / (ftJob.epochs || 15)) * 100}%` }} /></div>}
                 {ftMessages.length > 0 && <ul className="muted small mt-sm">{ftMessages.map((t, i) => <li key={i}>{t}</li>)}</ul>}
                 {ftJob.error && <Banner tone="danger">{ftJob.error}</Banner>}
+              </div>
+            )}
+            {auto && (
+              <div className="auto-ft mt-sm">
+                <div className="row gap-sm wrap">
+                  <label className="switch">
+                    <input type="checkbox" checked={auto.enabled} onChange={e => updateAuto({ enabled: e.target.checked })} />
+                    <span>Automatic fine-tune every</span>
+                  </label>
+                  <select value={auto.interval_hours} disabled={!auto.enabled} onChange={e => updateAuto({ interval_hours: Number(e.target.value) })}>
+                    {[6, 12, 24, 48, 168].map(h => <option key={h} value={h}>{h === 168 ? 'week' : `${h} hours`}</option>)}
+                  </select>
+                </div>
+                <p className="muted small mt-sm">
+                  Runs only when you have recorded new signs since the last fine-tune, and waits while the camera is in use.
+                  Last fine-tune: {when(auto.last_run)}
+                  {auto.last_result?.messages?.length ? ` (${auto.last_result.messages[auto.last_result.messages.length - 1].replace('after fine-tuning: ', '')})` : ''}.
+                  {' '}{auto.enabled
+                    ? auto.new_since_last_run
+                      ? `Next: ${when(auto.next_run)} (new recordings waiting).`
+                      : 'Next: when you record new signs.'
+                    : 'Automatic fine-tuning is off.'}
+                </p>
               </div>
             )}
             {!ftJob && <p className="muted small mt-sm">Takes about 1–3 minutes. Your recordings already work without this (they are matched directly); fine-tuning makes recognition a little more robust.</p>}

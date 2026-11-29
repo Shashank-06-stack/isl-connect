@@ -173,6 +173,18 @@ export interface SystemStatus {
   training: { state: string; task?: string; epoch?: number; epochs?: number; error?: string | null }
 }
 
+export interface AutoFinetuneStatus {
+  enabled: boolean
+  interval_hours: number
+  last_run: number | null
+  next_run: number | null
+  next_reason: string | null
+  own_recordings: number
+  new_since_last_run: boolean
+  camera_streams: number
+  last_result: { state?: string; recordings?: number; automatic?: boolean; messages?: string[]; error?: string | null; finished_at?: number } | null
+}
+
 export interface TrainingStatus {
   state: 'idle' | 'running' | 'finished' | 'failed' | 'stopped'
   task?: string
