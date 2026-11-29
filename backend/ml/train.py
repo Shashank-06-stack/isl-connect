@@ -113,6 +113,7 @@ def _finetune_setup(args, records, labels):
     base = torch.load(args.init, map_location="cpu", weights_only=False)
     targs = base.get("train_args") or {}
     args.aspect_correct = bool(targs.get("aspect_correct", False))  # must match the model being fine-tuned
+    args.close_prob = float(targs.get("close_prob", 0.0) or 0.0)  # keep close-to-camera robustness
     args.seq_len = base.get("seq_len") or args.seq_len
     args.hand_only = bool(targs.get("hand_only", args.hand_only))
     own = [r for r in records if _is_own(r)]
