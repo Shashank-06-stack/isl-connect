@@ -20,3 +20,4 @@ backend/ml/checkpoints/words_*.pt
 .env
 .env.*
 *.log
+backend/data/live_debug/

@@ -24,6 +24,10 @@ import time
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 
 from ..recognition.engine import EngineConfig, RecognitionEngine
+from pathlib import Path as _Path
+
+LIVE_LOG_DIR = _Path(__file__).resolve().parents[2] / "data" / "live_debug"
+LIVE_LOG_MAX = 40
 from ..services import model_registry
 from ..vision import landmarks as vision
 
@@ -51,6 +55,40 @@ async def stream(ws: WebSocket):
     await ws.send_json({"type": "ready", "engine": engine.cfg.to_dict(), "effective_mode": engine.effective_mode,
                         "models": {"isolated": bool(iso), "ctc": bool(ctc), "alphabet": bool(alpha)}})
 
+    live_buf: list = []
+    live_commits: list = []
+    t_start = [None]
+
+    def _log_live(out, lm):
+        """Keep the last LIVE_LOG_MAX signed segments (landmarks + what was recognised) for diagnosis."""
+        import time
+        if out.get("segment_frames") or out.get("segment_ended"):
+            if not live_buf:
+                t_start[0] = time.time()
+            live_buf.append(lm.raw)
+            live_commits.extend(c["gloss"] for c in out.get("commits", []))
+        if out.get("segment_ended") and len(live_buf) >= 6:
+            try:
+                import json as _json
+                import numpy as _np
+                d = LIVE_LOG_DIR
+                d.mkdir(parents=True, exist_ok=True)
+                name = time.strftime("%Y%m%d_%H%M%S")
+                secs = max(time.time() - t_start[0], 1e-3)
+                _np.save(d / f"{name}.npy", _np.stack(live_buf).astype(_np.float32))
+                (d / f"{name}.json").write_text(_json.dumps({
+                    "frames": len(live_buf), "seconds": round(secs, 2), "fps": round(len(live_buf) / secs, 2),
+                    "aspect": lm.aspect, "mode": engine.effective_mode, "commits": live_commits}))
+                old = sorted(d.glob("*.npy"))[:-LIVE_LOG_MAX]
+                for f in old:
+                    f.unlink(missing_ok=True)
+                    f.with_suffix(".json").unlink(missing_ok=True)
+            except Exception:
+                pass
+        if out.get("segment_ended") or not (out.get("segment_frames") or out.get("segment_ended")):
+            live_buf.clear()
+            live_commits.clear()
+
     def process(data: bytes):
         lm = extractor.process_jpeg(data)
         if lm is None:
@@ -60,6 +98,7 @@ async def stream(ws: WebSocket):
                "pose": lm.pose is not None}
         if session["mode"] == "recognize":
             out.update(engine.step(lm.raw, lm.any_hand, lm.aspect))
+            _log_live(out, lm)
         if session["include_raw"]:
             out["raw"] = [round(float(v), 5) for v in lm.raw]
             out["aspect"] = round(lm.aspect, 5) if lm.aspect else None

@@ -43,8 +43,13 @@ class EngineConfig:
     predict_every: int = 2             # run the classifier every n frames
     smooth_window: int = 4             # number of predictions averaged
     stable_predictions: int = 3        # consecutive identical smoothed tops required to commit
+    segment_threshold: float = 0.40    # confidence needed for the whole-segment guess when nothing was committed
     repeat_cooldown_frames: int = 25   # same label cannot be re-committed within a segment before this
     max_segment_frames: int = 450
+    rest_detection: bool = True        # hands held low, or held still, count as "not signing"
+    rest_low: float = 0.0              # >0: both wrists this many shoulder widths below the shoulders = resting (off: some signs are made low)
+    rest_still_frames: int = 10        # all hands nearly motionless for this many frames = resting
+    rest_still_motion: float = 0.012   # mean wrist motion per frame (shoulder widths) counted as still
     ctc_partial_every: int = 6
     spelling: bool = False             # fingerspelling mode: use the hand-shape alphabet model
 
@@ -72,6 +77,8 @@ class RecognitionEngine:
         self.cfg = config or EngineConfig()
         self.transcript: list[str] = []
         self.aspect: float | None = None
+        self.resting = False
+        self._wrists: deque = deque(maxlen=32)
         self.reset()
 
     # ------------------------------------------------------------------ state
@@ -116,6 +123,51 @@ class RecognitionEngine:
             return "isolated" if self.isolated else ("ctc" if self.ctc else None)
         return "isolated" if self.isolated else ("ctc" if self.ctc else None)
 
+    # ------------------------------------------------------------------ rest detection
+    def _signing(self, raw: np.ndarray, hands_present: bool) -> bool:
+        """True when a hand is actively signing. Hands that are visible but resting (hanging low, or held
+        still, e.g. clasped in front of the body) do not count, so a sign ends without leaving the frame."""
+        self.resting = False
+        if not hands_present or not self.cfg.rest_detection:
+            self._wrists.clear()
+            return hands_present
+        a = self.aspect or 1.0
+        pose = raw[:132].reshape(33, 4)
+        if pose[11, 3] < 0.3 or pose[12, 3] < 0.3:
+            return True  # shoulders not visible: fall back to hand presence
+        sw = abs(pose[11, 0] - pose[12, 0])
+        if sw < 1e-3:
+            return True
+        sh_y = (pose[11, 1] + pose[12, 1]) / 2 * a
+        hands = raw[132:].reshape(2, 21, 3)
+        wr, low = [], []
+        for h in hands:
+            if np.abs(h[0, :2]).sum() > 0:
+                p = np.array([h[0, 0] / sw, h[0, 1] * a / sw])
+                wr.append(p)
+                low.append((h[0, 1] * a - sh_y) / sw > self.cfg.rest_low)
+            else:
+                wr.append(None)
+        self._wrists.append(wr)
+        if self.cfg.rest_low > 0 and low and all(low):
+            self.resting = True
+            return False
+        n = self.cfg.rest_still_frames
+        if len(self._wrists) > n and not self.cfg.spelling:  # letters are held still on purpose
+            recent = list(self._wrists)[-(n + 1):]
+            moves = []
+            for k in range(2):
+                pts = [f[k] for f in recent]
+                if pts[-1] is None:
+                    continue
+                if any(q is None for q in pts):
+                    return True  # hand just appeared: moving into view
+                moves.append(np.mean(np.linalg.norm(np.diff(np.stack(pts), axis=0), axis=1)))
+            if moves and max(moves) < self.cfg.rest_still_motion:
+                self.resting = True
+                return False
+        return True
+
     # ------------------------------------------------------------------ main
     def step(self, raw: np.ndarray, hands_present: bool, aspect: float | None = None) -> dict:
         """aspect = frame height / width; models trained with aspect correction use it to undo the
@@ -127,6 +179,7 @@ class RecognitionEngine:
         commits: list[dict] = []
         live = None
         segment_ended = False
+        hands_present = self._signing(np.asarray(raw, np.float32), hands_present)
 
         if hands_present:
             self.idle = 0
@@ -160,6 +213,7 @@ class RecognitionEngine:
             "partial": self.partial if mode == "ctc" and self.active else [],
             "commits": commits,
             "segment_ended": segment_ended,
+            "resting": self.resting,
             "segment_frames": len(self.segment) if self.active else 0,
         }
 
@@ -220,8 +274,8 @@ class RecognitionEngine:
                         commits.append(self._commit(g, 0.0 if np.isnan(conf) else conf, "ctc"))
             elif self.segment_commits == 0:
                 # nothing committed while signing: classify the whole segment once
-                label, conf, _ = self.isolated.predict(arr)
-                if conf >= self.cfg.confidence_threshold and not label.startswith("_"):
+                label, conf, _ = self.isolated.predict(arr, aspect=self.aspect)
+                if conf >= self.cfg.segment_threshold and not label.startswith("_"):
                     commits.append(self._commit(label, conf, "isolated-segment"))
         self._end_segment()
         return commits
