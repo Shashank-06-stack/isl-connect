@@ -77,22 +77,26 @@ function buildRig(scene: THREE.Scene) {
 
   const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.5, 1, 8, 20), mats.shirt)
   torso.castShadow = true
-  const neck = limb(0.12, mats.skinDark)
+  const neck = limb(0.15, mats.skinDark)
+  // shoulder yoke: the slope from the shoulders up to the neck (trapezius), so the neck does not look long
+  const yoke = new THREE.Mesh(new THREE.SphereGeometry(0.5, 32, 16), mats.shirt)
+  yoke.castShadow = true
   const head = new THREE.Group()
   const skull = new THREE.Mesh(new THREE.SphereGeometry(0.3, 32, 24), mats.skin)
   skull.scale.set(0.86, 1.05, 0.95)
+  skull.position.y = -0.04
   const hair = new THREE.Mesh(new THREE.SphereGeometry(0.31, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.45), mats.hair)
   hair.scale.set(0.88, 1.05, 0.97)
-  hair.position.y = 0.02
-  const eyes = [-1, 1].map(s => { const e = joint(0.028, mats.eye); e.position.set(s * 0.095, 0.03, 0.26); return e })
+  hair.position.y = -0.02
+  const eyes = [-1, 1].map(s => { const e = joint(0.028, mats.eye); e.position.set(s * 0.095, -0.01, 0.26); return e })
   const brows = [-1, 1].map(s => {
     const b = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.018, 0.02), mats.hair)
-    b.position.set(s * 0.095, 0.1, 0.265)
+    b.position.set(s * 0.095, 0.06, 0.265)
     return b
   })
   const mouth = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.01, 6, 16, Math.PI), new THREE.MeshStandardMaterial({ color: 0x9a4b3c }))
   mouth.rotation.z = Math.PI
-  mouth.position.set(0, -0.11, 0.265)
+  mouth.position.set(0, -0.15, 0.25)
   head.add(skull, hair, ...eyes, ...brows, mouth)
 
   const upper = [limb(0.1, mats.shirtDark), limb(0.1, mats.shirtDark)]
@@ -100,8 +104,8 @@ function buildRig(scene: THREE.Scene) {
   const shoulders = [joint(0.11, mats.shirtDark), joint(0.11, mats.shirtDark)]
   const elbows = [joint(0.09, mats.shirtDark), joint(0.08, mats.skinDark)]
   const hands = [buildHand(mats), buildHand(mats)]
-  root.add(torso, neck, head, ...upper, ...fore, ...shoulders, ...elbows, hands[0].group, hands[1].group)
-  return { root, torso, neck, head, brows, upper, fore, shoulders, elbows, hands, mats }
+  root.add(torso, yoke, neck, head, ...upper, ...fore, ...shoulders, ...elbows, hands[0].group, hands[1].group)
+  return { root, torso, yoke, neck, head, brows, upper, fore, shoulders, elbows, hands, mats }
 }
 
 function updateRig(rig: Rig, frame: SkeletalFrame, framing: Framing, nonmanual: string | null | undefined, dim: boolean) {
@@ -129,7 +133,7 @@ function updateRig(rig: Rig, frame: SkeletalFrame, framing: Framing, nonmanual: 
   const zAxis = new THREE.Vector3().crossVectors(across, yAxis).normalize()
   const xAxis = new THREE.Vector3().crossVectors(yAxis, zAxis).normalize()
   rig.torso.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(xAxis, yAxis, zAxis))
-  rig.torso.scale.set(sw * 0.85, height * 0.56, sw * 0.45) // capsule(0.5, 1) is 1 wide, 2 tall
+  rig.torso.scale.set(sw * 0.9, height * 0.56, sw * 0.45) // capsule(0.5, 1) is 1 wide, 2 tall
 
   // head
   const earsOk = vis(7) && vis(8)
@@ -143,13 +147,20 @@ function updateRig(rig: Rig, frame: SkeletalFrame, framing: Framing, nonmanual: 
   const nose = poseP(0)
   const yaw = earsOk ? Math.atan2(nose.x - headC.x, 0.25 * headScale) * 0.6 : 0
   rig.head.rotation.set(0, yaw, roll)
-  placeLimb(rig.neck, sMid.clone().add(new THREE.Vector3(0, -0.05, 0)), headC.clone().add(new THREE.Vector3(0, -0.22 * headScale, 0)))
+  // yoke sits on the shoulder line, rises a little towards the neck, and follows the torso orientation
+  rig.yoke.position.copy(sMid).addScaledVector(yAxis, -sw * 0.03)
+  rig.yoke.quaternion.copy(rig.torso.quaternion)
+  rig.yoke.scale.set(sw * 0.98, sw * 0.4, sw * 0.44)
+  // neck: from inside the yoke to just under the jaw
+  const neckTop = headC.clone().addScaledVector(yAxis, -0.2 * headScale)
+  const neckBase = sMid.clone().addScaledVector(yAxis, sw * 0.06)
+  placeLimb(rig.neck, neckBase, neckTop.y > neckBase.y ? neckTop : neckBase.clone().addScaledVector(yAxis, sw * 0.05))
 
   // non-manual markers
   const nm = (nonmanual ?? '').toLowerCase()
   const lift = nm.includes('raised') ? 0.035 : 0
   const furrow = nm.includes('furrow') ? 0.35 : 0
-  rig.brows.forEach((b, k) => { b.position.y = 0.1 + lift; b.rotation.z = (k === 0 ? -1 : 1) * furrow })
+  rig.brows.forEach((b, k) => { b.position.y = 0.06 + lift; b.rotation.z = (k === 0 ? -1 : 1) * furrow })
 
   // arms + hands. index 0 = signer's left (pose 11/13/15, left_hand), 1 = right
   const sides = [

@@ -116,6 +116,8 @@ export interface SkeletalAnimation {
   fps: number
   frames: SkeletalFrame[]
   source?: string
+  /** image height / width of the recording; y is normalised by height, so it is multiplied by this to get true proportions */
+  aspect?: number
 }
 
 export interface SampleMeta {

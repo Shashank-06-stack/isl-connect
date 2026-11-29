@@ -8,7 +8,7 @@ import { Banner, Card, Empty, Pill } from '../components/ui'
 import { useCamera } from '../hooks/useCamera'
 import { useLandmarkStream } from '../hooks/useLandmarkStream'
 import { api } from '../lib/api'
-import { animDuration, computeFraming, frameTimes, sampleAnimation } from '../lib/draw'
+import { animDuration, computeFraming, frameTimes, sampleAnimation, trueProportions } from '../lib/draw'
 import type { DatasetSummary, FrameMessage, OverlayLandmarks, SampleMeta, SkeletalAnimation } from '../lib/types'
 
 type Category = 'alphabet' | 'word' | 'sentence' | 'background'
@@ -21,14 +21,14 @@ const CATS: { id: Category; label: string; hint: string }[] = [
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
 const SUGGESTED_WORDS = ['HELLO', 'THANK-YOU', 'YES', 'NO', 'PLEASE', 'SORRY', 'I', 'YOU', 'NAME', 'WHAT', 'HOW', 'WHERE', 'GOOD', 'HELP', 'WATER', 'EAT', 'GO', 'COME']
 
-function rawToAnimation(frames: number[][], fps: number, gloss: string): SkeletalAnimation {
+function rawToAnimation(frames: number[][], fps: number, gloss: string, aspect?: number | null): SkeletalAnimation {
   const pts = (arr: number[], off: number, n: number, d: number) => {
     const out: number[][] = []
     for (let i = 0; i < n; i++) out.push(arr.slice(off + i * d, off + i * d + d))
     return out
   }
   return {
-    format: 'isl-skeletal-v1', gloss, fps,
+    format: 'isl-skeletal-v1', gloss, fps, aspect: aspect ?? undefined,
     frames: frames.map(f => {
       const has = (a: number, b: number) => f.slice(a, b).some(v => v !== 0)
       return {
@@ -40,7 +40,8 @@ function rawToAnimation(frames: number[][], fps: number, gloss: string): Skeleta
   }
 }
 
-function LandmarkPreview({ anim }: { anim: SkeletalAnimation }) {
+function LandmarkPreview({ anim: rawAnim }: { anim: SkeletalAnimation }) {
+  const anim = useMemo(() => trueProportions(rawAnim), [rawAnim])
   const [t, setT] = useState(0)
   const framing = useMemo(() => computeFraming(anim), [anim])
   const times = useMemo(() => frameTimes(anim), [anim])
@@ -208,7 +209,7 @@ export default function Dataset() {
     } catch (e) { setMessage({ tone: 'danger', text: (e as Error).message }) }
   }
 
-  const recAnim = useMemo(() => (recorded ? rawToAnimation(recorded.frames, recorded.fps, normLabel) : null), [recorded, normLabel])
+  const recAnim = useMemo(() => (recorded ? rawToAnimation(recorded.frames, recorded.fps, normLabel, aspectRef.current) : null), [recorded, normLabel])
   const catInfo = CATS.find(c => c.id === category)!
   const sortedLabels = Object.entries(labelCounts).sort((a, b) => a[0].localeCompare(b[0]))
 

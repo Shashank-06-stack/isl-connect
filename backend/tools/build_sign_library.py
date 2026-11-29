@@ -74,7 +74,7 @@ def score_sample(m: dict, raw: np.ndarray, median_len: float) -> float:
     return 2.0 * hands + pose_ok - 0.5 * length_pen
 
 
-def word_animation(raw: np.ndarray, gloss: str, fps: float, source: str) -> dict | None:
+def word_animation(raw: np.ndarray, gloss: str, fps: float, source: str, aspect: float | None = None) -> dict | None:
     pose, lh, rh = split_raw(raw)
     pres = hand_present(raw)
     active = np.flatnonzero(pres.any(axis=1))
@@ -91,8 +91,11 @@ def word_animation(raw: np.ndarray, gloss: str, fps: float, source: str) -> dict
     frames = [{"pose": r4(pose[t]) if pose_p[t] else None,
                "left_hand": r4(lh[t]) if lp[t] else None,
                "right_hand": r4(rh[t]) if rp[t] else None} for t in range(len(pose))]
-    return {"format": "isl-skeletal-v1", "gloss": gloss, "fps": fps, "coordinate_space": "image-normalized",
-            "source": source, "frames": frames}
+    doc = {"format": "isl-skeletal-v1", "gloss": gloss, "fps": fps, "coordinate_space": "image-normalized",
+           "source": source, "frames": frames}
+    if aspect:
+        doc["aspect"] = round(float(aspect), 5)  # height / width of the video: the player restores true proportions
+    return doc
 
 
 def find_presentation_pose():
@@ -113,12 +116,12 @@ def find_presentation_pose():
             sep = abs(p[15, 0] - p[16, 0]) / max(sh_w, 1e-3)  # hands close together in front of the body
             s = -abs(wy - target) / max(hip_y - sh_y, 1e-3) - 0.5 * abs(sep - 0.6)
             if s > best_score:
-                best_score, best = s, (p.copy(), lh[t].copy(), rh[t].copy(), m["source"])
+                best_score, best = s, (p.copy(), lh[t].copy(), rh[t].copy(), m["source"], data_store.sample_aspect(m, raw))
     return best
 
 
 def letter_animation(raw: np.ndarray, gloss: str, body, source: str) -> dict | None:
-    pose, ref_lh, ref_rh, body_src = body
+    pose, ref_lh, ref_rh, body_src, aspect = body
     _, lh, rh = split_raw(raw)
     pres = hand_present(raw)
     t = int(np.flatnonzero(pres.any(axis=1))[0]) if pres.any() else None
@@ -144,7 +147,9 @@ def letter_animation(raw: np.ndarray, gloss: str, body, source: str) -> dict | N
             out[k] = None
             continue
         q = h.copy()
-        q[:, :2] = (h[:, :2] - src_c) * scale + dst_c
+        q[:, :2] = (h[:, :2] - src_c) * scale
+        q[:, 1] /= (aspect or 1.0)  # stored like the body (y in units of video height); the player undoes this
+        q[:, :2] += dst_c
         q[:, 2] = h[:, 2] * scale
         out[k] = q
     # move the pose wrists onto the placed hands so the arms meet them
@@ -156,8 +161,11 @@ def letter_animation(raw: np.ndarray, gloss: str, body, source: str) -> dict | N
     frame = {"pose": r4(body_pose),
              "left_hand": r4(out["left"]) if out["left"] is not None else None,
              "right_hand": r4(out["right"]) if out["right"] is not None else None}
-    return {"format": "isl-skeletal-v1", "gloss": gloss, "fps": 15, "coordinate_space": "image-normalized",
-            "source": source, "body_pose_source": body_src, "frames": [frame] * 15}
+    doc = {"format": "isl-skeletal-v1", "gloss": gloss, "fps": 15, "coordinate_space": "image-normalized",
+           "source": source, "body_pose_source": body_src, "frames": [frame] * 15}
+    if aspect:
+        doc["aspect"] = round(float(aspect), 5)
+    return doc
 
 
 def can_write(gloss: str, force: bool) -> bool:
@@ -193,7 +201,8 @@ def main(argv=None):
         cands.sort(key=lambda c: -c[0])
         doc = None
         for _, m, raw in cands:
-            doc = word_animation(raw, g, m.get("fps", 15.0), f"{dataset_name(m['source'])}: {m['source']}")
+            doc = word_animation(raw, g, m.get("fps", 15.0), f"{dataset_name(m['source'])}: {m['source']}",
+                                 aspect=data_store.sample_aspect(m, raw))
             if doc:
                 break
         if not doc:

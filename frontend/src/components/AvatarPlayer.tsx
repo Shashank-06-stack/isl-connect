@@ -1,7 +1,7 @@
 import { AlertTriangle, BadgeCheck, Pause, Play, RotateCcw, ShieldAlert, SkipBack, SkipForward } from 'lucide-react'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { loadSkeletal } from '../lib/api'
-import { animDuration, computeFraming, frameTimes, neutralFrame, sampleAnimation, type Framing } from '../lib/draw'
+import { animDuration, computeFraming, frameTimes, neutralFrame, sampleAnimation, trueProportions, type Framing } from '../lib/draw'
 import type { PlaylistItem, SignAsset, SkeletalAnimation, SkeletalFrame } from '../lib/types'
 import AvatarCanvas from './AvatarCanvas'
 
@@ -88,7 +88,7 @@ export default function AvatarPlayer({ items, autoPlay = true, onActiveItem }: P
     if (kind !== 'skeletal' || !step?.asset?.url) return
     let alive = true
     loadSkeletal(step.asset.url)
-      .then(a => { if (alive) setAnim(a) })
+      .then(a => { if (alive) setAnim(trueProportions(a)) })
       .catch(e => { if (alive) setAnimError(String(e)) })
     return () => { alive = false }
   }, [kind, step])

@@ -84,7 +84,8 @@ def dataset_sample(sample_id: str):
         raw, meta = data_store.load_sample(sample_id)
     except KeyError:
         raise HTTPException(404, "sample not found")
-    anim = sign_library.skeletal_from_raw(raw, meta["label"], meta.get("fps", 15), "dataset preview")
+    anim = sign_library.skeletal_from_raw(raw, meta["label"], meta.get("fps", 15), "dataset preview",
+                                          aspect=data_store.sample_aspect(meta, raw))
     return {"meta": {k: v for k, v in meta.items() if k != "path"}, "animation": anim}
 
 
@@ -188,7 +189,8 @@ def signs_from_sample(body: FromSampleIn):
     except KeyError:
         raise HTTPException(404, "sample not found")
     gloss = (body.gloss or meta["label"]).upper()
-    doc = sign_library.skeletal_from_raw(raw, gloss, meta.get("fps", 15), f"dataset sample {meta['id']}")
+    doc = sign_library.skeletal_from_raw(raw, gloss, meta.get("fps", 15), f"dataset sample {meta['id']}",
+                                         aspect=data_store.sample_aspect(meta, raw))
     return sign_library.add_asset(gloss, "skeletal", f"{gloss}.json", json.dumps(doc).encode(), verified=False,
                                   description=body.description or f"Captured from dataset sample {meta['id']}",
                                   source="captured-landmarks", author=meta.get("signer", ""))

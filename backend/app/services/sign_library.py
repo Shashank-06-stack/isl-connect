@@ -187,7 +187,7 @@ def validate_skeletal(doc: dict):
                 raise ValueError(f"frame.{k} must be null or {n} points")
 
 
-def skeletal_from_raw(raw, gloss: str, fps: float, source: str) -> dict:
+def skeletal_from_raw(raw, gloss: str, fps: float, source: str, aspect: float | None = None) -> dict:
     """Build an isl-skeletal-v1 animation from a recorded landmark sequence (a real signer's motion)."""
     from ml.features import hand_present, split_raw
 
@@ -201,4 +201,4 @@ def skeletal_from_raw(raw, gloss: str, fps: float, source: str) -> dict:
             "right_hand": [[round(float(v), 4) for v in p] for p in rh[t]] if pres[t, 1] else None,
         })
     return {"format": "isl-skeletal-v1", "gloss": gloss, "fps": fps, "coordinate_space": "image-normalized",
-            "source": source, "frames": frames}
+            "source": source, "frames": frames, **({"aspect": round(float(aspect), 5)} if aspect else {})}

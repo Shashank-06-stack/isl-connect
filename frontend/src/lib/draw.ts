@@ -82,6 +82,37 @@ export function sampleAnimation(anim: SkeletalAnimation, times: number[], t: num
   }
 }
 
+/* -------------------------------------------------------------- proportions */
+const COMMON_ASPECTS = [9 / 16, 3 / 4, 1, 4 / 3, 16 / 9]
+
+/** Estimate image height/width from the body: nose-to-shoulder height is about 0.59 shoulder widths. */
+export function estimateAspect(anim: SkeletalAnimation): number {
+  const r: number[] = []
+  for (const f of anim.frames) {
+    const p = f.pose
+    if (!p || (p[0][3] ?? 1) < 0.5 || (p[11][3] ?? 1) < 0.5 || (p[12][3] ?? 1) < 0.5) continue
+    const sw = Math.abs(p[11][0] - p[12][0])
+    const vy = (p[11][1] + p[12][1]) / 2 - p[0][1]
+    if (sw > 1e-3 && vy > 0) r.push(vy / sw)
+  }
+  if (r.length < 2) return 1
+  r.sort((a, b) => a - b)
+  const est = 0.59 / r[r.length >> 1]
+  return COMMON_ASPECTS.reduce((best, a) => (Math.abs(Math.log(a / est)) < Math.abs(Math.log(best / est)) ? a : best), 1)
+}
+
+/**
+ * Landmarks are normalised by image width (x) and height (y), so a recording from a 16:9 video looks
+ * vertically stretched (long neck, tall body) if drawn as-is. Return a copy with y multiplied by the
+ * recording's aspect (height / width) so the avatar has true body proportions.
+ */
+export function trueProportions(anim: SkeletalAnimation): SkeletalAnimation {
+  const a = anim.aspect ?? estimateAspect(anim)
+  if (Math.abs(a - 1) < 1e-3) return { ...anim, aspect: 1 }
+  const fix = (pts: Point[] | null | undefined) => (pts ? pts.map(p => { const q = [...p] as Point; q[1] = p[1] * a; return q }) : pts ?? null)
+  return { ...anim, aspect: 1, frames: anim.frames.map(f => ({ ...f, pose: fix(f.pose), left_hand: fix(f.left_hand), right_hand: fix(f.right_hand) })) }
+}
+
 /* -------------------------------------------------------------- framing */
 export interface Framing { cx: number; cy: number; sw: number }
 
