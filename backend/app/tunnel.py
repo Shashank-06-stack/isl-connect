@@ -1,14 +1,18 @@
 """Public internet link through a free Cloudflare quick tunnel (no account, no router changes).
 
 cloudflared connects out to Cloudflare and forwards https://<random>.trycloudflare.com to this server.
-The link changes every time the tunnel starts. Visitors still need the access code (requests that
-come through the tunnel are never treated as this computer, see app/security.py).
+Quick tunnels sometimes drop; a watchdog checks the public link every minute and restarts the tunnel
+when it stops answering. The link changes every time the tunnel starts; the current one is written to
+backend/data/public_url.txt and shown on the System page. Visitors still need the access code
+(requests that come through the tunnel are never treated as this computer, see app/security.py).
 """
 from __future__ import annotations
 
 import re
+import ssl
 import subprocess
 import threading
+import time
 import urllib.request
 
 from ml.paths import BACKEND_DIR
@@ -16,7 +20,12 @@ from ml.paths import BACKEND_DIR
 BIN = BACKEND_DIR / "data" / "bin" / "cloudflared.exe"
 URL_FILE = BACKEND_DIR / "data" / "public_url.txt"
 DOWNLOAD = "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe"
+CHECK_EVERY_S = 60
+FAILURES_BEFORE_RESTART = 3
+
 _proc: subprocess.Popen | None = None
+_stop = threading.Event()
+_lock = threading.Lock()
 public_url: str | None = None
 
 
@@ -30,30 +39,92 @@ def ensure_binary() -> str:
     return str(BIN)
 
 
-def start(local_url: str, on_url=None):
-    """Start the tunnel to local_url (e.g. https://localhost:8443) in the background."""
-    global _proc
+def _launch(local_url: str, on_url):
+    """Start cloudflared and read its output until it prints the public link."""
+    global _proc, public_url
     exe = ensure_binary()
-    URL_FILE.unlink(missing_ok=True)
-    _proc = subprocess.Popen([exe, "tunnel", "--no-autoupdate", "--no-tls-verify", "--url", local_url],
-                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8",
-                             errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    with _lock:
+        public_url = None
+        URL_FILE.unlink(missing_ok=True)
+        _proc = subprocess.Popen([exe, "tunnel", "--no-autoupdate", "--no-tls-verify", "--url", local_url],
+                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8",
+                                 errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        proc = _proc
 
     def read():
         global public_url
-        for line in _proc.stdout:
+        for line in proc.stdout:
             m = re.search(r"https://[a-z0-9-]+\.trycloudflare\.com", line)
             if m and not public_url:
                 public_url = m.group(0)
                 URL_FILE.write_text(public_url, encoding="utf-8")
                 if on_url:
                     on_url(public_url)
-        if not public_url:
-            print("[tunnel] cloudflared stopped before a public link was created", flush=True)
 
     threading.Thread(target=read, daemon=True).start()
 
 
-def stop():
+def _healthy(url: str, verify: bool = True) -> bool:
+    try:
+        ctx = ssl.create_default_context()
+        if not verify:  # this server's own self-signed certificate
+            ctx.check_hostname = False
+            ctx.verify_mode = ssl.CERT_NONE
+        with urllib.request.urlopen(url + "/api/health", timeout=15, context=ctx) as r:
+            return r.status == 200
+    except Exception:
+        return False
+
+
+def _watchdog(local_url: str, on_url):
+    failures = 0
+    _stop.wait(90)  # give the first tunnel time to come up
+    while not _stop.is_set():
+        if not _healthy(local_url, verify=False):  # server still starting or busy: not the tunnel's fault
+            failures = 0
+            _stop.wait(CHECK_EVERY_S)
+            continue
+        url = public_url
+        dead = _proc is None or _proc.poll() is not None
+        if dead or not url or not _healthy(url):
+            failures += 1
+        else:
+            failures = 0
+        if failures >= FAILURES_BEFORE_RESTART:
+            print("[tunnel] public link stopped working: restarting the tunnel (the link will change)", flush=True)
+            stop_process()
+            _launch(local_url, on_url)
+            failures = 0
+            _stop.wait(90)
+            continue
+        _stop.wait(CHECK_EVERY_S)
+
+
+def start(local_url: str, on_url=None):
+    """Start the tunnel to local_url (e.g. https://localhost:8443) and a watchdog that keeps it alive."""
+    _stop.clear()
+    _launch(local_url, on_url)
+    threading.Thread(target=_watchdog, args=(local_url, on_url), daemon=True, name="tunnel-watchdog").start()
+
+
+def current_url() -> str | None:
+    if public_url:
+        return public_url
+    try:
+        return URL_FILE.read_text(encoding="utf-8").strip() or None
+    except OSError:
+        return None
+
+
+def stop_process():
     if _proc and _proc.poll() is None:
         _proc.terminate()
+        try:
+            _proc.wait(10)
+        except Exception:
+            _proc.kill()
+
+
+def stop():
+    _stop.set()
+    stop_process()

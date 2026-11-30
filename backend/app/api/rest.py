@@ -31,7 +31,17 @@ def whoami(request: Request):
 
     host = request.client.host if request.client else None
     h = request_headers(request)
-    return {"local": is_local(host, h), "admin": has_admin(host, dict(request.cookies), h)}
+    from ..tunnel import current_url
+
+    try:
+        from ..tls import local_ipv4
+
+        lan = [f"https://{ip}:{request.url.port or 8443}" for ip in local_ipv4()] if request.url.scheme == "https" else []
+    except Exception:
+        lan = []
+    public = current_url()
+    return {"local": is_local(host, h), "admin": has_admin(host, dict(request.cookies), h),
+            "public_url": public, "lan_urls": lan}
 
 
 @router.get("/status")

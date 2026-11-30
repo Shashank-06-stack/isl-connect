@@ -25,6 +25,10 @@ if __name__ == "__main__":
     p.add_argument("--reload", action="store_true")
     a = p.parse_args()
     a.lan = a.lan or a.internet
+    if not a.internet:  # no tunnel this time: forget the last public link
+        from pathlib import Path
+
+        (Path(__file__).resolve().parent / "data" / "public_url.txt").unlink(missing_ok=True)
     ssl = {}
     if a.lan:
         from app import security, tls

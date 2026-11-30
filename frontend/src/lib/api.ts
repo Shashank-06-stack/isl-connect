@@ -68,6 +68,7 @@ export const api = {
   trainingStart: (body: { task: string; arch: string; epochs: number; categories?: string; synthetic?: number }) =>
     post<TrainingStatus>('/api/training/start', body),
   trainingStatus: () => request<TrainingStatus>('/api/training/status'),
+  whoami: () => request<{ local: boolean; admin: boolean; public_url: string | null; lan_urls: string[] }>('/api/whoami'),
   trainingStop: () => post<TrainingStatus>('/api/training/stop', {}),
   autoFinetune: () => request<AutoFinetuneStatus>('/api/training/auto'),
   setAutoFinetune: (body: { enabled?: boolean; interval_hours?: number; run_now?: boolean }) =>

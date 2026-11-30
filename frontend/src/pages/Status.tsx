@@ -41,6 +41,13 @@ export default function Status() {
   const [camCount, setCamCount] = useState<number | null>(null)
   const [train, setTrain] = useState<TrainingStatus | null>(null)
   const [auto, setAuto] = useState<AutoFinetuneStatus | null>(null)
+  const [share, setShare] = useState<{ public_url: string | null; lan_urls: string[] } | null>(null)
+  useEffect(() => {
+    const load = () => api.whoami().then(setShare).catch(() => undefined)
+    load()
+    const id = setInterval(load, 30000)
+    return () => clearInterval(id)
+  }, [])
   const [task, setTask] = useState<'isolated' | 'ctc' | 'alphabet'>('isolated')
   const [arch, setArch] = useState('lstm')
   const [epochs, setEpochs] = useState(80)
@@ -148,6 +155,17 @@ export default function Status() {
       </div>
 
       {status.model_message && <Banner tone="warning" icon={<AlertTriangle size={18} />}><strong>{status.model_message}</strong></Banner>}
+
+      {share && (share.public_url || share.lan_urls.length > 0) && (
+        <Banner tone="info" icon={<Server size={18} />}>
+          <div>
+            {share.public_url && <div><strong>Public link:</strong> <a href={share.public_url} target="_blank" rel="noreferrer">{share.public_url}</a>{' '}
+              <button className="btn secondary sm" onClick={() => navigator.clipboard?.writeText(share.public_url!)}>Copy</button></div>}
+            {share.lan_urls.length > 0 && <div className="small muted">Same Wi-Fi: {share.lan_urls.join(' · ')}</div>}
+            <div className="small muted">Visitors need the access code. The public link changes when the server or tunnel restarts; this panel always shows the current one.</div>
+          </div>
+        </Banner>
+      )}
 
       <div className="status-cards">
         <Card title="Backend" icon={<Server size={18} />} actions={<Pill tone="success">Connected</Pill>}>
