@@ -15,8 +15,12 @@ interface Options {
 
 /**
  * Streams webcam frames (JPEG) to the backend over WebSocket and receives landmarks + recognition
- * results. Flow-controlled: a new frame is sent only after the previous one was answered.
+ * results. Flow-controlled: at most MAX_INFLIGHT frames are waiting for an answer at once. Keeping a few
+ * frames in flight hides network latency (phones on mobile data through the public link): with one frame at
+ * a time a 400 ms round trip limits the camera to ~2.5 fps.
  */
+const MAX_INFLIGHT = 3
+
 export function useLandmarkStream({ videoRef, active, mode, includeRaw = false, targetFps = 15, onFrame }: Options) {
   const [status, setStatus] = useState<StreamStatus>('idle')
   const [error, setError] = useState<string | null>(null)
@@ -46,7 +50,7 @@ export function useLandmarkStream({ videoRef, active, mode, includeRaw = false, 
       return
     }
     let cancelled = false
-    let inflight = false
+    let inflight = 0
     let timer: number | undefined
     let retry: number | undefined
     const canvas = document.createElement('canvas')
@@ -59,15 +63,15 @@ export function useLandmarkStream({ videoRef, active, mode, includeRaw = false, 
       const ws = wsRef.current
       const video = videoRef.current
       const t0 = performance.now()
-      if (ws && ws.readyState === WebSocket.OPEN && !inflight && video && video.readyState >= 2 && video.videoWidth) {
+      if (ws && ws.readyState === WebSocket.OPEN && inflight < MAX_INFLIGHT && video && video.readyState >= 2 && video.videoWidth) {
         const scale = Math.min(1, 480 / video.videoWidth)
         canvas.width = Math.round(video.videoWidth * scale)
         canvas.height = Math.round(video.videoHeight * scale)
         ctx.drawImage(video, 0, 0, canvas.width, canvas.height)
-        inflight = true
+        inflight++
         canvas.toBlob(b => {
           if (b && ws.readyState === WebSocket.OPEN) ws.send(b)
-          else inflight = false
+          else inflight = Math.max(0, inflight - 1)
         }, 'image/jpeg', 0.72)
       }
       timer = window.setTimeout(pump, Math.max(5, interval - (performance.now() - t0)))
@@ -95,9 +99,9 @@ export function useLandmarkStream({ videoRef, active, mode, includeRaw = false, 
           setEffectiveMode(msg.effective_mode)
         } else if (msg.type === 'error') {
           setError(msg.message)
-          inflight = false
+          inflight = Math.max(0, inflight - 1)
         } else if (msg.type === 'frame') {
-          inflight = false
+          inflight = Math.max(0, inflight - 1)
           const now = performance.now()
           stamps.push(now)
           while (stamps.length && now - stamps[0] > 1000) stamps.shift()
@@ -109,7 +113,7 @@ export function useLandmarkStream({ videoRef, active, mode, includeRaw = false, 
       }
       ws.onerror = () => setError('Lost connection to the recognition server.')
       ws.onclose = () => {
-        inflight = false
+        inflight = 0
         if (cancelled) return
         setStatus('error')
         retry = window.setTimeout(connect, 1500)
