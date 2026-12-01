@@ -68,6 +68,7 @@ async def stream(ws: WebSocket):
 
     iso, ctc, alpha = model_registry.models()
     auto_finetune.stream_opened()  # automatic fine-tuning waits while the camera is in use
+    via_tunnel = "cf-ray" in ws.headers  # frames from this camera prove the public link works
     engine = RecognitionEngine(iso, ctc, EngineConfig(), alphabet=alpha)
     model_version = model_registry.version()
     session = {"mode": "recognize", "include_raw": False}
@@ -129,6 +130,10 @@ async def stream(ws: WebSocket):
             if msg.get("type") == "websocket.disconnect":
                 break
             if msg.get("bytes") is not None:
+                if via_tunnel:
+                    from .. import tunnel
+
+                    tunnel.note_visitor()
                 if model_registry.version() != model_version:  # models retrained/reloaded
                     engine.set_models(*model_registry.models())
                     model_version = model_registry.version()

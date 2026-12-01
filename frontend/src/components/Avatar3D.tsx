@@ -346,8 +346,11 @@ export default function Avatar3D({ frame, framing, nonmanual, dim = false, focus
     if (!s) return
     const handC = updateRig(s.rig, frame, framing, nonmanual, dim)
     // fingerspelling: move the camera closer to the hands; otherwise back to the whole upper body
-    s.want.target.copy(focusHands && handC ? handC : new THREE.Vector3(0, 0.1, 0))
-    s.want.dist = focusHands && handC ? 3.0 : 6.2
+    // fingerspelling: one steady close-up of chest + hands (letters are all shown at chest level), so the
+    // camera does not jump between letters; the face stays in view for mouth patterns and expressions
+    void handC
+    s.want.target.set(0, focusHands ? -0.45 : 0.1, focusHands ? 0.2 : 0)
+    s.want.dist = focusHands ? 5.1 : 6.2
     s.render()
   })
 

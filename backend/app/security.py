@@ -187,6 +187,13 @@ class AccessMiddleware:
         host = (scope.get("client") or (None,))[0]
         path = scope.get("path", "")
         headers = scope.get("headers", [])
+        if any(k.lower() == b"cf-ray" for k, _ in headers):  # came through the Cloudflare tunnel
+            try:
+                from . import tunnel
+
+                tunnel.note_visitor()
+            except Exception:
+                pass
         if is_local(host, headers) or path in self.OPEN_PATHS or has_access(host, _cookies(headers), headers):
             return await self.app(scope, receive, send)
         if scope["type"] == "websocket":

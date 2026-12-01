@@ -143,12 +143,11 @@ export function drawAvatar(ctx: CanvasRenderingContext2D, frame: SkeletalFrame, 
   let S = (w * 0.24) / framing.sw // shoulder width -> 24% of the canvas width
   let ox = w / 2, oy = h * 0.42, cx = framing.cx, cy = framing.cy
   // fingerspelling: zoom in on the hands so the hand shape is readable
-  const hp = [frame.left_hand, frame.right_hand].filter(Boolean).flat() as Point[]
-  if (opts.focusHands && hp.length) {
-    cx = hp.reduce((a, p) => a + p[0], 0) / hp.length
-    cy = hp.reduce((a, p) => a + p[1], 0) / hp.length
-    S *= 1.9
-    ox = w / 2; oy = h * 0.5
+  if (opts.focusHands) {
+    // one steady close-up of chest + hands for every letter (no jumping), face still in view
+    cy = framing.cy + 0.45 * framing.sw
+    S *= 1.18
+    oy = h * 0.5
   }
   const tx = (x: number) => ox + (x - cx) * S
   const ty = (y: number) => oy + (y - cy) * S

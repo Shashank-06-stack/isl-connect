@@ -21,12 +21,20 @@ BIN = BACKEND_DIR / "data" / "bin" / "cloudflared.exe"
 URL_FILE = BACKEND_DIR / "data" / "public_url.txt"
 DOWNLOAD = "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe"
 CHECK_EVERY_S = 60
-FAILURES_BEFORE_RESTART = 3
+FAILURES_BEFORE_RESTART = 5
+RECENT_TRAFFIC_S = 300  # visitors reached us through the tunnel this recently: it works, never replace it
 
 _proc: subprocess.Popen | None = None
 _stop = threading.Event()
 _lock = threading.Lock()
 public_url: str | None = None
+_last_visitor = 0.0
+
+
+def note_visitor():
+    """Called for every request that arrived through the tunnel: proof that the public link works."""
+    global _last_visitor
+    _last_visitor = time.time()
 
 
 def ensure_binary() -> str:
@@ -88,7 +96,9 @@ def _watchdog(local_url: str, on_url):
             continue
         url = public_url
         dead = _proc is None or _proc.poll() is not None
-        if dead or not url or not _healthy(url):
+        if not dead and url and time.time() - _last_visitor < RECENT_TRAFFIC_S:
+            failures = 0  # real visitors are getting through; a failed self-check is a false alarm
+        elif dead or not url or not _healthy(url):
             failures += 1
         else:
             failures = 0
