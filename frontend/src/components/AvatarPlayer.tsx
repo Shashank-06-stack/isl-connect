@@ -57,10 +57,10 @@ export default function AvatarPlayer({ items, autoPlay = true, onActiveItem }: P
   const videoRef = useRef<HTMLVideoElement>(null)
   const [view, setViewState] = useState<View>(initialView)
   const setView = (v: View) => { setViewState(v); try { localStorage.setItem('isl.avatarView', v) } catch { /* ignore */ } }
-  const renderAvatar = (f: SkeletalFrame, fr: Framing, nm?: string | null, dim?: boolean) =>
+  const renderAvatar = (f: SkeletalFrame, fr: Framing, nm?: string | null, dim?: boolean, focusHands?: boolean) =>
     view === '3d'
-      ? <Suspense fallback={<div className="avatar-3d" />}><Avatar3D frame={f} framing={fr} nonmanual={nm} dim={dim} /></Suspense>
-      : <AvatarCanvas frame={f} framing={fr} nonmanual={nm} dim={dim} />
+      ? <Suspense fallback={<div className="avatar-3d" />}><Avatar3D frame={f} framing={fr} nonmanual={nm} dim={dim} focusHands={focusHands} /></Suspense>
+      : <AvatarCanvas frame={f} framing={fr} nonmanual={nm} dim={dim} focusHands={focusHands} />
   const viewToggle = (
     <div className="segmented view-toggle" role="group" aria-label="Avatar view">
       <button className={view === '2d' ? 'active' : ''} onClick={() => setView('2d')}>2D</button>
@@ -183,7 +183,7 @@ export default function AvatarPlayer({ items, autoPlay = true, onActiveItem }: P
             onError={() => setTimeout(advance, MISSING_MS / speed)}
           />
         ) : (
-          renderAvatar(frame, framing, step?.nonmanual, kind === 'missing')
+          renderAvatar(frame, framing, step?.nonmanual, kind === 'missing', Boolean(step?.parent) || /^[A-Z0-9]$/.test(step?.label ?? ''))
         )}
 
         {kind === 'missing' && (

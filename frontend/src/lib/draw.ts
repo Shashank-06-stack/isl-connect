@@ -137,12 +137,21 @@ export const DEFAULT_THEME: AvatarTheme = {
 }
 
 export function drawAvatar(ctx: CanvasRenderingContext2D, frame: SkeletalFrame, w: number, h: number,
-  framing: Framing, opts: { theme?: AvatarTheme; nonmanual?: string | null; dim?: boolean } = {}) {
+  framing: Framing, opts: { theme?: AvatarTheme; nonmanual?: string | null; dim?: boolean; focusHands?: boolean } = {}) {
   const th = opts.theme ?? DEFAULT_THEME
   ctx.clearRect(0, 0, w, h)
-  const S = (w * 0.24) / framing.sw // shoulder width -> 24% of the canvas width
-  const tx = (x: number) => w / 2 + (x - framing.cx) * S
-  const ty = (y: number) => h * 0.42 + (y - framing.cy) * S
+  let S = (w * 0.24) / framing.sw // shoulder width -> 24% of the canvas width
+  let ox = w / 2, oy = h * 0.42, cx = framing.cx, cy = framing.cy
+  // fingerspelling: zoom in on the hands so the hand shape is readable
+  const hp = [frame.left_hand, frame.right_hand].filter(Boolean).flat() as Point[]
+  if (opts.focusHands && hp.length) {
+    cx = hp.reduce((a, p) => a + p[0], 0) / hp.length
+    cy = hp.reduce((a, p) => a + p[1], 0) / hp.length
+    S *= 1.9
+    ox = w / 2; oy = h * 0.5
+  }
+  const tx = (x: number) => ox + (x - cx) * S
+  const ty = (y: number) => oy + (y - cy) * S
   const pose = frame.pose ?? neutralFrame().pose!
   const P = (i: number) => [tx(pose[i][0]), ty(pose[i][1])] as [number, number]
   const vis = (i: number) => (pose[i]?.[3] ?? 1) > 0.25
@@ -241,13 +250,22 @@ function drawHand(ctx: CanvasRenderingContext2D, hand: Point[] | null, wrist: [n
     ctx.beginPath(); ctx.moveTo(...H[f[0]])
     for (const i of f.slice(1)) ctx.lineTo(...H[i])
   }
-  fingers.forEach((f, k) => {
-    const fw = sw * (k === 0 ? 0.058 : 0.05)
-    ctx.strokeStyle = th.skinShade
-    ctx.lineWidth = fw + sw * 0.018
+  const depth = (f: number[]) => f.reduce((a, i) => a + (hand[i][2] ?? 0), 0) / f.length
+  fingers.map((f, k) => ({ f, k, z: depth(f) })).sort((a, b) => b.z - a.z).forEach(({ f, k }) => {
+    const fw = sw * (k === 0 ? 0.062 : 0.054)
+    ctx.strokeStyle = th.line
+    ctx.globalAlpha *= 0.55
+    ctx.lineWidth = fw + sw * 0.022
     path(f); ctx.stroke()
+    ctx.globalAlpha /= 0.55
     ctx.strokeStyle = th.skin
     ctx.lineWidth = fw
     path(f); ctx.stroke()
+    // knuckle creases and a fingertip nail make curled fingers readable
+    ctx.fillStyle = th.skinShade
+    for (const i of f.slice(1, 3)) { ctx.beginPath(); ctx.arc(H[i][0], H[i][1], fw * 0.22, 0, Math.PI * 2); ctx.fill() }
+    const tip = H[f[3]]
+    ctx.fillStyle = '#f6d5c3'
+    ctx.beginPath(); ctx.arc(tip[0], tip[1], fw * 0.26, 0, Math.PI * 2); ctx.fill()
   })
 }

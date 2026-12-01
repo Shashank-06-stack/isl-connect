@@ -8,9 +8,10 @@ interface Props {
   nonmanual?: string | null
   dim?: boolean
   className?: string
+  focusHands?: boolean
 }
 
-export default function AvatarCanvas({ frame, framing, nonmanual, dim, className }: Props) {
+export default function AvatarCanvas({ frame, framing, nonmanual, dim, className, focusHands }: Props) {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -25,7 +26,7 @@ export default function AvatarCanvas({ frame, framing, nonmanual, dim, className
     }
     const ctx = c.getContext('2d')!
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-    drawAvatar(ctx, frame, width, height, framing, { nonmanual, dim })
+    drawAvatar(ctx, frame, width, height, framing, { nonmanual, dim, focusHands })
   })
 
   return <canvas ref={ref} className={className ?? 'avatar-canvas'} aria-label="Signing avatar" role="img" />

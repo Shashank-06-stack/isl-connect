@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
+import { ConvexGeometry } from 'three/examples/jsm/geometries/ConvexGeometry.js'
 import { HAND_EDGES, neutralFrame, type Framing } from '../lib/draw'
 import type { Point, SkeletalFrame } from '../lib/types'
 
@@ -20,6 +21,8 @@ interface Props {
   framing: Framing
   nonmanual?: string | null
   dim?: boolean
+  /** zoom in on the hands (fingerspelling) */
+  focusHands?: boolean
 }
 
 type Rig = ReturnType<typeof buildRig>
@@ -47,15 +50,26 @@ function placeLimb(m: THREE.Mesh, a: THREE.Vector3, b: THREE.Vector3) {
   m.scale.set(1, len, 1)
 }
 
+/** finger segment thickness (world units, shoulder width = 1): thick at the knuckle, thinner at the tip */
+function boneRadius(a: number, b: number) {
+  if (a === 0) return 0.05                       // inside the palm
+  const thumb = b <= 4 ? 0.008 : 0
+  const seg = (b - 1) % 4                        // 1 = proximal, 2 = middle, 3 = distal
+  return (seg === 1 ? 0.05 : seg === 2 ? 0.045 : 0.04) + thumb
+}
+
 function buildHand(mats: { skin: THREE.Material; skinDark: THREE.Material }) {
   const group = new THREE.Group()
   const bones = HAND_EDGES.filter(([a, b]) => !(a === 0 && b === 17) && !(a === 5 && b === 9) && !(a === 9 && b === 13) && !(a === 13 && b === 17))
-    .map(e => ({ e, m: limb(0.028, mats.skin) }))
-  const joints = Array.from({ length: 21 }, (_, i) => joint(i === 0 ? 0.05 : [4, 8, 12, 16, 20].includes(i) ? 0.03 : 0.032, mats.skin))
-  const palmGeo = new THREE.BufferGeometry()
-  palmGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6 * 3), 3))
-  palmGeo.setIndex([0, 1, 2, 0, 2, 3, 0, 3, 4, 0, 4, 5])
-  const palm = new THREE.Mesh(palmGeo, new THREE.MeshStandardMaterial({ color: COLORS.skin, side: THREE.DoubleSide, roughness: 0.7 }))
+    .map(e => ({ e, m: limb(boneRadius(e[0], e[1]), mats.skin) }))
+  const joints = Array.from({ length: 21 }, (_, i) => {
+    const tip = [4, 8, 12, 16, 20].includes(i)
+    if (i === 0) return joint(0.065, mats.skin)
+    if (tip) return joint(i === 4 ? 0.048 : 0.041, mats.skin)
+    return joint((i <= 4 ? 0.06 : 0.054) - ((i - 1) % 4) * 0.004, mats.skinDark) // knuckles: slightly wider and darker
+  })
+  const palm = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({ color: COLORS.skin, roughness: 0.7 }))
+  palm.castShadow = true
   const fist = joint(0.1, mats.skin)
   bones.forEach(b => group.add(b.m))
   joints.forEach(j => group.add(j))
@@ -108,12 +122,38 @@ function buildRig(scene: THREE.Scene) {
   return { root, torso, yoke, neck, head, brows, upper, fore, shoulders, elbows, hands, mats }
 }
 
-function updateRig(rig: Rig, frame: SkeletalFrame, framing: Framing, nonmanual: string | null | undefined, dim: boolean) {
+const palmTmp = { a: new THREE.Vector3(), b: new THREE.Vector3(), n: new THREE.Vector3() }
+
+/** a palm with thickness: convex hull of the palm landmarks pushed out to both sides of the palm plane */
+function setPalm(palm: THREE.Mesh, pts: THREE.Vector3[]) {
+  const ids = [0, 1, 2, 5, 9, 13, 17]
+  palmTmp.a.subVectors(pts[5], pts[0])
+  palmTmp.b.subVectors(pts[17], pts[0])
+  palmTmp.n.crossVectors(palmTmp.a, palmTmp.b)
+  if (palmTmp.n.lengthSq() < 1e-10) { palm.visible = false; return }
+  palmTmp.n.normalize().multiplyScalar(0.04)
+  const hull: THREE.Vector3[] = []
+  for (const i of ids) { hull.push(pts[i].clone().add(palmTmp.n), pts[i].clone().sub(palmTmp.n)) }
+  try {
+    const geo = new ConvexGeometry(hull)
+    palm.geometry.dispose()
+    palm.geometry = geo
+    palm.visible = true
+  } catch { palm.visible = false }
+}
+
+/** returns the centre of the visible hands (for zooming in on fingerspelling) */
+function updateRig(rig: Rig, frame: SkeletalFrame, framing: Framing, nonmanual: string | null | undefined, dim: boolean): THREE.Vector3 | null {
   const S = 1 / Math.max(framing.sw, 1e-3)
   const pose = frame.pose ?? neutralFrame().pose!
   const P = (p: Point, zOff = 0) => new THREE.Vector3((p[0] - framing.cx) * S, -(p[1] - framing.cy) * S, -((p[2] ?? 0) + zOff) * S * Z_SCALE)
   const vis = (i: number) => (pose[i]?.[3] ?? 1) > 0.25
-  const pz = (i: number) => (vis(i) ? pose[i][2] ?? 0 : 0)
+  // MediaPipe's depth for elbows/wrists is often exaggerated (hands ended up ~2 shoulder widths in front of the
+  // chest, looking huge and skewed): keep arm depth within about one shoulder width of the shoulders
+  const zRaw = (i: number) => (vis(i) ? pose[i][2] ?? 0 : 0)
+  const zs = (zRaw(11) + zRaw(12)) / 2
+  const zLim = (1.0 * framing.sw) / Z_SCALE
+  const pz = (i: number) => (i >= 13 ? Math.min(zs + zLim, Math.max(zs - zLim, zRaw(i))) : zRaw(i))
   const poseP = (i: number) => { const p = pose[i]; return P([p[0], p[1], pz(i)]) }
 
   const ls = poseP(11), rs = poseP(12)
@@ -167,6 +207,7 @@ function updateRig(rig: Rig, frame: SkeletalFrame, framing: Framing, nonmanual: 
     { s: 11, e: 13, w: 15, hand: frame.left_hand },
     { s: 12, e: 14, w: 16, hand: frame.right_hand },
   ]
+  const handPts: THREE.Vector3[] = []
   sides.forEach((side, k) => {
     const sP = poseP(side.s), eP = poseP(side.e)
     const H = rig.hands[k]
@@ -177,12 +218,9 @@ function updateRig(rig: Rig, frame: SkeletalFrame, framing: Framing, nonmanual: 
       wrist = pts[0]
       H.bones.forEach(({ e: [a, b], m }) => { m.visible = true; placeLimb(m, pts[a], pts[b]) })
       H.joints.forEach((j, i) => { j.visible = true; j.position.copy(pts[i]) })
-      const pos = H.palm.geometry.getAttribute('position') as THREE.BufferAttribute
-      ;[0, 1, 5, 9, 13, 17].forEach((idx, i) => pos.setXYZ(i, pts[idx].x, pts[idx].y, pts[idx].z))
-      pos.needsUpdate = true
-      H.palm.geometry.computeVertexNormals()
-      H.palm.visible = true
+      setPalm(H.palm, pts)
       H.fist.visible = false
+      handPts.push(...pts)
     } else {
       wrist = poseP(side.w)
       H.bones.forEach(b => (b.m.visible = false))
@@ -199,11 +237,15 @@ function updateRig(rig: Rig, frame: SkeletalFrame, framing: Framing, nonmanual: 
 
   const opacity = dim ? 0.3 : 1
   Object.values(rig.mats).forEach(m => { m.transparent = dim; m.opacity = opacity })
+  if (!handPts.length) return null
+  const c = new THREE.Vector3()
+  handPts.forEach(p => c.add(p))
+  return c.multiplyScalar(1 / handPts.length)
 }
 
-export default function Avatar3D({ frame, framing, nonmanual, dim = false }: Props) {
+export default function Avatar3D({ frame, framing, nonmanual, dim = false, focusHands = false }: Props) {
   const mountRef = useRef<HTMLDivElement>(null)
-  const state = useRef<{ renderer: THREE.WebGLRenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera; rig: Rig; render: () => void } | null>(null)
+  const state = useRef<{ renderer: THREE.WebGLRenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera; rig: Rig; render: () => void; controls: OrbitControls; want: { target: THREE.Vector3; dist: number } } | null>(null)
 
   useEffect(() => {
     const mount = mountRef.current!
@@ -247,7 +289,25 @@ export default function Avatar3D({ frame, framing, nonmanual, dim = false }: Pro
 
     const render = () => renderer.render(scene, camera)
     let raf = 0
-    const loop = () => { if (controls.update()) render(); raf = requestAnimationFrame(loop) }
+    const want = { target: new THREE.Vector3(0, 0.1, 0), dist: 6.2 }
+    let last = performance.now()
+    const loop = () => {
+      // glide the camera towards the wanted framing (closer to the hands while fingerspelling);
+      // time-based, so it settles in ~0.5 s on fast and slow devices alike
+      const now = performance.now()
+      const k = 1 - Math.exp(-Math.min(0.25, (now - last) / 1000) * 8)
+      last = now
+      const dir = camera.position.clone().sub(controls.target)
+      const d = dir.length()
+      let moved = false
+      if (controls.target.distanceTo(want.target) > 1e-3 || Math.abs(d - want.dist) > 1e-3) {
+        controls.target.lerp(want.target, k)
+        camera.position.copy(controls.target).addScaledVector(dir.normalize(), d + (want.dist - d) * k)
+        moved = true
+      }
+      if (controls.update() || moved) render()
+      raf = requestAnimationFrame(loop)
+    }
     controls.addEventListener('change', render)
     raf = requestAnimationFrame(loop)
 
@@ -261,7 +321,7 @@ export default function Avatar3D({ frame, framing, nonmanual, dim = false }: Pro
     }
     const ro = new ResizeObserver(resize)
     ro.observe(mount)
-    state.current = { renderer, scene, camera, rig, render }
+    state.current = { renderer, scene, camera, rig, render, controls, want }
     resize()
 
     return () => {
@@ -284,7 +344,10 @@ export default function Avatar3D({ frame, framing, nonmanual, dim = false }: Pro
   useEffect(() => {
     const s = state.current
     if (!s) return
-    updateRig(s.rig, frame, framing, nonmanual, dim)
+    const handC = updateRig(s.rig, frame, framing, nonmanual, dim)
+    // fingerspelling: move the camera closer to the hands; otherwise back to the whole upper body
+    s.want.target.copy(focusHands && handC ? handC : new THREE.Vector3(0, 0.1, 0))
+    s.want.dist = focusHands && handC ? 3.0 : 6.2
     s.render()
   })
 
