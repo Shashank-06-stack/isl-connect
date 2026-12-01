@@ -258,7 +258,7 @@ def training_stop():
 
 class AutoFinetuneIn(BaseModel):
     enabled: bool | None = None
-    interval_hours: float | None = Field(None, ge=1, le=720)
+    interval_hours: float | None = Field(None, ge=0.1, le=720)
     run_now: bool = False
 
 

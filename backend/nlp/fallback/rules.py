@@ -35,6 +35,29 @@ CONTRACTIONS = {
 YES_NO_STARTERS = {"are", "is", "am", "do", "does", "did", "can", "could", "will", "would", "have", "has", "was", "were", "should"}
 
 
+_TIME_SIGNS = {"MORNING", "AFTERNOON", "EVENING", "NIGHT", "TODAY", "TOMORROW", "YESTERDAY", "NOW", "LATER",
+               "WEEK", "MONTH", "YEAR", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY",
+               "SUNDAY", "TIME"}
+_lib_cache: dict = {"at": 0.0, "glosses": frozenset()}
+
+
+def _library_glosses() -> frozenset:
+    """Glosses that have an avatar animation (sign library + aliases), refreshed every 30 s.
+    Words that match one are signed instead of fingerspelled, even if the lexicon does not list them."""
+    import time
+
+    if time.time() - _lib_cache["at"] > 30:
+        try:
+            from app.services import sign_library
+
+            data = sign_library.load()
+            _lib_cache["glosses"] = frozenset(data.get("signs", {})) | frozenset(data.get("aliases", {}))
+        except Exception:
+            pass
+        _lib_cache["at"] = time.time()
+    return _lib_cache["glosses"]
+
+
 class Lexicon:
     def __init__(self, path: Path = _LEX_PATH):
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -58,16 +81,26 @@ class Lexicon:
     def lookup(self, word: str) -> str | None:
         if word in self.word_to_gloss:
             return self.word_to_gloss[word]
+        stems = []
         for suf, rep in (("ies", "y"), ("es", ""), ("s", ""), ("ing", ""), ("ing", "e"), ("ed", ""), ("ed", "e"), ("d", "")):
             if word.endswith(suf) and len(word) - len(suf) >= 2:
                 cand = word[: -len(suf)] + rep
                 if cand in self.word_to_gloss:
                     return self.word_to_gloss[cand]
+                stems.append(cand)
+        lib = _library_glosses()  # a sign the avatar can show, even if the lexicon does not list it
+        for cand in [word] + stems:
+            if len(cand) > 1 and cand not in self.stopwords and cand.upper() in lib:
+                return cand.upper()
         return None
 
     def pos(self, gloss: str) -> str | None:
         e = self.entries.get(gloss)
-        return e["pos"] if e else None
+        if e:
+            return e["pos"]
+        if gloss in _library_glosses():
+            return "time" if gloss in _TIME_SIGNS else "noun"
+        return None
 
 
 def _tokenize(text: str) -> list[str]:
@@ -121,8 +154,9 @@ class RuleBasedTextToGloss(TextToGlossTranslator):
             for n in range(min(self.lex.max_phrase, len(words) - i), 1, -1):
                 key = tuple(words[i:i + n])
                 if key in self.lex.multi:
+                    greeting = key[0] == "good" and len(key) == 2 and key[1] in ("morning", "afternoon", "evening", "night")
                     for g in self.lex.multi[key]:
-                        items.append((g, self.lex.pos(g) or "noun", " ".join(key)))
+                        items.append((g, "greeting" if greeting else (self.lex.pos(g) or "noun"), " ".join(key)))
                     i += n
                     matched = True
                     break

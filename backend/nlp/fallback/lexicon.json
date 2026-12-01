@@ -1,162 +1,1105 @@
 {
-  "_comment": "Baseline lexicon for the rule-based FALLBACK translator. gloss -> part of speech + English forms. Edit freely; glosses should match sign-asset names in assets/signs/manifest.json. 'past' is the English past tense used when generating sentences.",
-  "entries": {
-    "HELLO":       {"pos": "greeting", "en": ["hello", "hi", "hey", "namaste", "namaskar"]},
-    "BYE":         {"pos": "greeting", "en": ["bye", "goodbye"]},
-    "GOOD-MORNING":{"pos": "greeting", "en": ["good morning"]},
-    "GOOD-NIGHT":  {"pos": "greeting", "en": ["good night"]},
-    "THANK-YOU":   {"pos": "greeting", "en": ["thank you", "thanks", "thankyou"]},
-    "SORRY":       {"pos": "greeting", "en": ["sorry", "apologies"]},
-    "PLEASE":      {"pos": "adv",  "en": ["please"]},
-    "WELCOME":     {"pos": "greeting", "en": ["welcome"]},
-    "YES":         {"pos": "adv",  "en": ["yes", "yeah", "yup"]},
-    "NO":          {"pos": "adv",  "en": ["no", "nope"]},
-    "OK":          {"pos": "adv",  "en": ["ok", "okay", "alright", "fine"]},
-
-    "I":    {"pos": "pronoun", "en": ["i", "me", "myself"], "person": 1},
-    "MY":   {"pos": "possessive", "en": ["my", "mine"], "of": "I"},
-    "YOU":  {"pos": "pronoun", "en": ["you", "yourself"], "person": 2},
-    "YOUR": {"pos": "possessive", "en": ["your", "yours"], "of": "YOU"},
-    "HE":   {"pos": "pronoun", "en": ["he", "him"], "person": 3},
-    "HIS":  {"pos": "possessive", "en": ["his"], "of": "HE"},
-    "SHE":  {"pos": "pronoun", "en": ["she"], "person": 3},
-    "HER":  {"pos": "possessive", "en": ["her", "hers"], "of": "SHE"},
-    "WE":   {"pos": "pronoun", "en": ["we", "us"], "person": 1, "plural": true},
-    "OUR":  {"pos": "possessive", "en": ["our", "ours"], "of": "WE"},
-    "THEY": {"pos": "pronoun", "en": ["they", "them"], "person": 3, "plural": true},
-    "THEIR":{"pos": "possessive", "en": ["their", "theirs"], "of": "THEY"},
-    "THIS": {"pos": "det",  "en": ["this", "that", "these", "those"]},
-
-    "WHAT":  {"pos": "wh", "en": ["what"]},
-    "WHERE": {"pos": "wh", "en": ["where"]},
-    "WHEN":  {"pos": "wh", "en": ["when"]},
-    "WHO":   {"pos": "wh", "en": ["who", "whom"]},
-    "WHY":   {"pos": "wh", "en": ["why"]},
-    "HOW":   {"pos": "wh", "en": ["how"]},
-    "HOW-MANY": {"pos": "wh", "en": ["how many", "how much"]},
-    "WHICH": {"pos": "wh", "en": ["which"]},
-
-    "NOT":   {"pos": "neg", "en": ["not", "never", "n't"]},
-
-    "TODAY":     {"pos": "time", "en": ["today"], "tense": "present"},
-    "NOW":       {"pos": "time", "en": ["now", "right now", "currently"], "tense": "present"},
-    "YESTERDAY": {"pos": "time", "en": ["yesterday"], "tense": "past"},
-    "TOMORROW":  {"pos": "time", "en": ["tomorrow"], "tense": "future"},
-    "LATER":     {"pos": "time", "en": ["later", "soon"], "tense": "future"},
-    "BEFORE":    {"pos": "time", "en": ["before", "ago", "earlier"], "tense": "past"},
-    "MORNING":   {"pos": "time", "en": ["morning"]},
-    "EVENING":   {"pos": "time", "en": ["evening"]},
-    "NIGHT":     {"pos": "time", "en": ["night", "tonight"]},
-    "TIME":      {"pos": "noun", "en": ["time"]},
-
-    "GO":      {"pos": "verb", "en": ["go", "goes", "going", "went", "gone"], "past": "went", "prep": "to"},
-    "COME":    {"pos": "verb", "en": ["come", "comes", "coming", "came"], "past": "came", "prep": "to"},
-    "EAT":     {"pos": "verb", "en": ["eat", "eats", "eating", "ate", "eaten"], "past": "ate"},
-    "DRINK":   {"pos": "verb", "en": ["drink", "drinks", "drinking", "drank"], "past": "drank"},
-    "SLEEP":   {"pos": "verb", "en": ["sleep", "sleeps", "sleeping", "slept"], "past": "slept"},
-    "WORK":    {"pos": "verb", "en": ["work", "works", "working", "worked", "job"], "past": "worked"},
-    "STUDY":   {"pos": "verb", "en": ["study", "studies", "studying", "studied", "learn", "learning", "learnt", "learned"], "past": "studied"},
-    "READ":    {"pos": "verb", "en": ["read", "reads", "reading"], "past": "read"},
-    "WRITE":   {"pos": "verb", "en": ["write", "writes", "writing", "wrote", "written"], "past": "wrote"},
-    "LIKE":    {"pos": "verb", "en": ["like", "likes", "liked", "love", "loves", "loved", "enjoy"], "past": "liked"},
-    "WANT":    {"pos": "verb", "en": ["want", "wants", "wanted", "need", "needs", "needed"], "past": "wanted"},
-    "KNOW":    {"pos": "verb", "en": ["know", "knows", "knew", "understand", "understood"], "past": "knew"},
-    "HELP":    {"pos": "verb", "en": ["help", "helps", "helping", "helped"], "past": "helped"},
-    "LIVE":    {"pos": "verb", "en": ["live", "lives", "living", "lived", "stay", "stays", "staying", "stayed"], "past": "lived", "prep": "in"},
-    "MEET":    {"pos": "verb", "en": ["meet", "meets", "meeting", "met"], "past": "met"},
-    "SEE":     {"pos": "verb", "en": ["see", "sees", "seeing", "saw", "seen", "look", "watch"], "past": "saw"},
-    "GIVE":    {"pos": "verb", "en": ["give", "gives", "giving", "gave", "given"], "past": "gave"},
-    "TALK":    {"pos": "verb", "en": ["talk", "talks", "talking", "talked", "speak", "speaks", "said", "say", "tell"], "past": "talked"},
-    "PLAY":    {"pos": "verb", "en": ["play", "plays", "playing", "played"], "past": "played"},
-    "BUY":     {"pos": "verb", "en": ["buy", "buys", "buying", "bought"], "past": "bought"},
-    "WAIT":    {"pos": "verb", "en": ["wait", "waits", "waiting", "waited"], "past": "waited"},
-    "CALL":    {"pos": "verb", "en": ["call", "calls", "calling", "called"], "past": "called"},
-    "HAVE":    {"pos": "verb", "en": ["have", "has", "had", "having"], "past": "had"},
-    "CAN":     {"pos": "modal", "en": ["can", "could", "able"]},
-    "FINISH":  {"pos": "verb", "en": ["finish", "finished", "done", "complete", "completed"], "past": "finished"},
-
-    "NAME":     {"pos": "noun", "en": ["name", "names"]},
-    "FRIEND":   {"pos": "noun", "en": ["friend", "friends"]},
-    "FAMILY":   {"pos": "noun", "en": ["family"]},
-    "MOTHER":   {"pos": "noun", "en": ["mother", "mom", "mum", "amma"]},
-    "FATHER":   {"pos": "noun", "en": ["father", "dad", "papa"]},
-    "BROTHER":  {"pos": "noun", "en": ["brother", "brothers"]},
-    "SISTER":   {"pos": "noun", "en": ["sister", "sisters"]},
-    "TEACHER":  {"pos": "noun", "en": ["teacher", "teachers", "sir", "madam"]},
-    "STUDENT":  {"pos": "noun", "en": ["student", "students"]},
-    "DOCTOR":   {"pos": "noun", "en": ["doctor", "doctors"]},
-    "PERSON":   {"pos": "noun", "en": ["person", "people", "man", "woman"]},
-    "DEAF":     {"pos": "adj",  "en": ["deaf"]},
-    "HEARING":  {"pos": "adj",  "en": ["hearing"]},
-    "SIGN":     {"pos": "noun", "en": ["sign", "signs", "signing", "sign language"]},
-    "SCHOOL":   {"pos": "noun", "en": ["school"], "place": true},
-    "COLLEGE":  {"pos": "noun", "en": ["college", "university"], "place": true},
-    "HOME":     {"pos": "noun", "en": ["home", "house"], "place": true},
-    "OFFICE":   {"pos": "noun", "en": ["office"], "place": true},
-    "HOSPITAL": {"pos": "noun", "en": ["hospital"], "place": true},
-    "MARKET":   {"pos": "noun", "en": ["market", "shop", "store"], "place": true},
-    "TOILET":   {"pos": "noun", "en": ["toilet", "bathroom", "washroom", "restroom"], "place": true},
-    "WATER":    {"pos": "noun", "en": ["water"]},
-    "FOOD":     {"pos": "noun", "en": ["food", "meal", "lunch", "dinner", "breakfast"]},
-    "TEA":      {"pos": "noun", "en": ["tea", "chai"]},
-    "COFFEE":   {"pos": "noun", "en": ["coffee"]},
-    "BOOK":     {"pos": "noun", "en": ["book", "books"]},
-    "PHONE":    {"pos": "noun", "en": ["phone", "mobile"]},
-    "MONEY":    {"pos": "noun", "en": ["money", "rupees", "cost", "price"]},
-    "BUS":      {"pos": "noun", "en": ["bus"]},
-    "TRAIN":    {"pos": "noun", "en": ["train"]},
-    "AGE":      {"pos": "noun", "en": ["age", "old"]},
-
-    "GOOD":     {"pos": "adj", "en": ["good", "nice", "great", "well"]},
-    "BAD":      {"pos": "adj", "en": ["bad"]},
-    "HAPPY":    {"pos": "adj", "en": ["happy", "glad"]},
-    "SAD":      {"pos": "adj", "en": ["sad", "unhappy"]},
-    "HUNGRY":   {"pos": "adj", "en": ["hungry"]},
-    "THIRSTY":  {"pos": "adj", "en": ["thirsty"]},
-    "TIRED":    {"pos": "adj", "en": ["tired"]},
-    "SICK":     {"pos": "adj", "en": ["sick", "ill", "unwell"]},
-    "BIG":      {"pos": "adj", "en": ["big", "large"]},
-    "SMALL":    {"pos": "adj", "en": ["small", "little"]},
-    "BEAUTIFUL":{"pos": "adj", "en": ["beautiful", "pretty"]},
-    "BUSY":     {"pos": "adj", "en": ["busy"]},
-    "FREE":     {"pos": "adj", "en": ["free"]},
-    "HOT":      {"pos": "adj", "en": ["hot"]},
-    "COLD":     {"pos": "adj", "en": ["cold"]},
-    "MORE":     {"pos": "adj", "en": ["more", "again"]},
-    "SAME":     {"pos": "adj", "en": ["same", "also", "too"]},
-
-    "ONE":   {"pos": "number", "en": ["one", "1"]},
-    "TWO":   {"pos": "number", "en": ["two", "2"]},
-    "THREE": {"pos": "number", "en": ["three", "3"]},
-    "FOUR":  {"pos": "number", "en": ["four", "4"]},
-    "FIVE":  {"pos": "number", "en": ["five", "5"]}
+ "_comment": "Baseline lexicon for the rule-based FALLBACK translator. gloss -> part of speech + English forms. Edit freely; glosses should match sign-asset names in assets/signs/manifest.json. 'past' is the English past tense used when generating sentences.",
+ "entries": {
+  "HELLO": {
+   "pos": "greeting",
+   "en": [
+    "hello",
+    "hi",
+    "hey",
+    "namaste",
+    "namaskar"
+   ]
   },
-  "phrases": {
-    "_comment": "English phrase -> gloss sequence. Matched before word-level rules (longest match first).",
-    "how are you": ["YOU", "HOW"],
-    "what is your name": ["YOUR", "NAME", "WHAT"],
-    "my name is": ["MY", "NAME"],
-    "nice to meet you": ["MEET", "YOU", "HAPPY"],
-    "see you later": ["SEE", "YOU", "LATER"],
-    "see you": ["SEE", "YOU", "LATER"],
-    "excuse me": ["SORRY"],
-    "i am fine": ["I", "GOOD"],
-    "i'm fine": ["I", "GOOD"],
-    "how old are you": ["YOUR", "AGE", "HOW-MANY"]
+  "BYE": {
+   "pos": "greeting",
+   "en": [
+    "bye",
+    "goodbye"
+   ]
   },
-  "gloss_phrases": {
-    "_comment": "Exact gloss sequence -> English, used by gloss-to-text before the general rules.",
-    "YOU HOW": "How are you?",
-    "YOUR NAME WHAT": "What is your name?",
-    "YOU NAME WHAT": "What is your name?",
-    "THANK-YOU": "Thank you.",
-    "GOOD-MORNING": "Good morning.",
-    "GOOD-NIGHT": "Good night.",
-    "SEE YOU LATER": "See you later.",
-    "YOUR AGE HOW-MANY": "How old are you?",
-    "I GOOD": "I am fine."
+  "GOOD-MORNING": {
+   "pos": "greeting",
+   "en": [
+    "good morning"
+   ]
   },
-  "stopwords": ["a", "an", "the", "is", "am", "are", "was", "were", "be", "been", "being", "to", "of", "do", "does", "did",
-                "will", "shall", "would", "should", "it", "its", "at", "in", "on", "for", "with", "and", "or", "but", "so",
-                "very", "much", "really", "just", "there", "here", "some", "any", "from", "by", "about", "as", "into"]
+  "GOOD-NIGHT": {
+   "pos": "greeting",
+   "en": [
+    "good night"
+   ]
+  },
+  "THANK-YOU": {
+   "pos": "greeting",
+   "en": [
+    "thank you",
+    "thanks",
+    "thankyou"
+   ]
+  },
+  "SORRY": {
+   "pos": "greeting",
+   "en": [
+    "sorry",
+    "apologies"
+   ]
+  },
+  "PLEASE": {
+   "pos": "adv",
+   "en": [
+    "please"
+   ]
+  },
+  "WELCOME": {
+   "pos": "greeting",
+   "en": [
+    "welcome"
+   ]
+  },
+  "YES": {
+   "pos": "adv",
+   "en": [
+    "yes",
+    "yeah",
+    "yup"
+   ]
+  },
+  "NO": {
+   "pos": "adv",
+   "en": [
+    "no",
+    "nope"
+   ]
+  },
+  "OK": {
+   "pos": "adv",
+   "en": [
+    "ok",
+    "okay",
+    "alright",
+    "fine"
+   ]
+  },
+  "I": {
+   "pos": "pronoun",
+   "en": [
+    "i",
+    "me",
+    "myself"
+   ],
+   "person": 1
+  },
+  "MY": {
+   "pos": "possessive",
+   "en": [
+    "my",
+    "mine"
+   ],
+   "of": "I"
+  },
+  "YOU": {
+   "pos": "pronoun",
+   "en": [
+    "you",
+    "yourself"
+   ],
+   "person": 2
+  },
+  "YOUR": {
+   "pos": "possessive",
+   "en": [
+    "your",
+    "yours"
+   ],
+   "of": "YOU"
+  },
+  "HE": {
+   "pos": "pronoun",
+   "en": [
+    "he",
+    "him"
+   ],
+   "person": 3
+  },
+  "HIS": {
+   "pos": "possessive",
+   "en": [
+    "his"
+   ],
+   "of": "HE"
+  },
+  "SHE": {
+   "pos": "pronoun",
+   "en": [
+    "she"
+   ],
+   "person": 3
+  },
+  "HER": {
+   "pos": "possessive",
+   "en": [
+    "her",
+    "hers"
+   ],
+   "of": "SHE"
+  },
+  "WE": {
+   "pos": "pronoun",
+   "en": [
+    "we",
+    "us"
+   ],
+   "person": 1,
+   "plural": true
+  },
+  "OUR": {
+   "pos": "possessive",
+   "en": [
+    "our",
+    "ours"
+   ],
+   "of": "WE"
+  },
+  "THEY": {
+   "pos": "pronoun",
+   "en": [
+    "they",
+    "them"
+   ],
+   "person": 3,
+   "plural": true
+  },
+  "THEIR": {
+   "pos": "possessive",
+   "en": [
+    "their",
+    "theirs"
+   ],
+   "of": "THEY"
+  },
+  "THIS": {
+   "pos": "det",
+   "en": [
+    "this",
+    "that",
+    "these",
+    "those"
+   ]
+  },
+  "WHAT": {
+   "pos": "wh",
+   "en": [
+    "what"
+   ]
+  },
+  "WHERE": {
+   "pos": "wh",
+   "en": [
+    "where"
+   ]
+  },
+  "WHEN": {
+   "pos": "wh",
+   "en": [
+    "when"
+   ]
+  },
+  "WHO": {
+   "pos": "wh",
+   "en": [
+    "who",
+    "whom"
+   ]
+  },
+  "WHY": {
+   "pos": "wh",
+   "en": [
+    "why"
+   ]
+  },
+  "HOW": {
+   "pos": "wh",
+   "en": [
+    "how"
+   ]
+  },
+  "HOW-MANY": {
+   "pos": "wh",
+   "en": [
+    "how many",
+    "how much"
+   ]
+  },
+  "WHICH": {
+   "pos": "wh",
+   "en": [
+    "which"
+   ]
+  },
+  "NOT": {
+   "pos": "neg",
+   "en": [
+    "not",
+    "never",
+    "n't"
+   ]
+  },
+  "TODAY": {
+   "pos": "time",
+   "en": [
+    "today"
+   ],
+   "tense": "present"
+  },
+  "NOW": {
+   "pos": "time",
+   "en": [
+    "now",
+    "right now",
+    "currently"
+   ],
+   "tense": "present"
+  },
+  "YESTERDAY": {
+   "pos": "time",
+   "en": [
+    "yesterday"
+   ],
+   "tense": "past"
+  },
+  "TOMORROW": {
+   "pos": "time",
+   "en": [
+    "tomorrow"
+   ],
+   "tense": "future"
+  },
+  "LATER": {
+   "pos": "time",
+   "en": [
+    "later",
+    "soon"
+   ],
+   "tense": "future"
+  },
+  "BEFORE": {
+   "pos": "time",
+   "en": [
+    "before",
+    "ago",
+    "earlier"
+   ],
+   "tense": "past"
+  },
+  "MORNING": {
+   "pos": "time",
+   "en": [
+    "morning"
+   ]
+  },
+  "EVENING": {
+   "pos": "time",
+   "en": [
+    "evening"
+   ]
+  },
+  "NIGHT": {
+   "pos": "time",
+   "en": [
+    "night",
+    "tonight"
+   ]
+  },
+  "TIME": {
+   "pos": "noun",
+   "en": [
+    "time"
+   ]
+  },
+  "GO": {
+   "pos": "verb",
+   "en": [
+    "go",
+    "goes",
+    "going",
+    "went",
+    "gone"
+   ],
+   "past": "went",
+   "prep": "to"
+  },
+  "COME": {
+   "pos": "verb",
+   "en": [
+    "come",
+    "comes",
+    "coming",
+    "came"
+   ],
+   "past": "came",
+   "prep": "to"
+  },
+  "EAT": {
+   "pos": "verb",
+   "en": [
+    "eat",
+    "eats",
+    "eating",
+    "ate",
+    "eaten"
+   ],
+   "past": "ate"
+  },
+  "DRINK": {
+   "pos": "verb",
+   "en": [
+    "drink",
+    "drinks",
+    "drinking",
+    "drank"
+   ],
+   "past": "drank"
+  },
+  "SLEEP": {
+   "pos": "verb",
+   "en": [
+    "sleep",
+    "sleeps",
+    "sleeping",
+    "slept"
+   ],
+   "past": "slept"
+  },
+  "WORK": {
+   "pos": "verb",
+   "en": [
+    "work",
+    "works",
+    "working",
+    "worked",
+    "job"
+   ],
+   "past": "worked"
+  },
+  "STUDY": {
+   "pos": "verb",
+   "en": [
+    "study",
+    "studies",
+    "studying",
+    "studied",
+    "learn",
+    "learning",
+    "learnt",
+    "learned"
+   ],
+   "past": "studied"
+  },
+  "READ": {
+   "pos": "verb",
+   "en": [
+    "read",
+    "reads",
+    "reading"
+   ],
+   "past": "read"
+  },
+  "WRITE": {
+   "pos": "verb",
+   "en": [
+    "write",
+    "writes",
+    "writing",
+    "wrote",
+    "written"
+   ],
+   "past": "wrote"
+  },
+  "LIKE": {
+   "pos": "verb",
+   "en": [
+    "like",
+    "likes",
+    "liked",
+    "love",
+    "loves",
+    "loved",
+    "enjoy"
+   ],
+   "past": "liked"
+  },
+  "WANT": {
+   "pos": "verb",
+   "en": [
+    "want",
+    "wants",
+    "wanted",
+    "need",
+    "needs",
+    "needed"
+   ],
+   "past": "wanted"
+  },
+  "KNOW": {
+   "pos": "verb",
+   "en": [
+    "know",
+    "knows",
+    "knew",
+    "understand",
+    "understood"
+   ],
+   "past": "knew"
+  },
+  "HELP": {
+   "pos": "verb",
+   "en": [
+    "help",
+    "helps",
+    "helping",
+    "helped"
+   ],
+   "past": "helped"
+  },
+  "LIVE": {
+   "pos": "verb",
+   "en": [
+    "live",
+    "lives",
+    "living",
+    "lived",
+    "stay",
+    "stays",
+    "staying",
+    "stayed"
+   ],
+   "past": "lived",
+   "prep": "in"
+  },
+  "MEET": {
+   "pos": "verb",
+   "en": [
+    "meet",
+    "meets",
+    "meeting",
+    "met"
+   ],
+   "past": "met"
+  },
+  "SEE": {
+   "pos": "verb",
+   "en": [
+    "see",
+    "sees",
+    "seeing",
+    "saw",
+    "seen",
+    "look",
+    "watch"
+   ],
+   "past": "saw"
+  },
+  "GIVE": {
+   "pos": "verb",
+   "en": [
+    "give",
+    "gives",
+    "giving",
+    "gave",
+    "given"
+   ],
+   "past": "gave"
+  },
+  "TALK": {
+   "pos": "verb",
+   "en": [
+    "talk",
+    "talks",
+    "talking",
+    "talked",
+    "speak",
+    "speaks",
+    "said",
+    "say",
+    "tell"
+   ],
+   "past": "talked"
+  },
+  "PLAY": {
+   "pos": "verb",
+   "en": [
+    "play",
+    "plays",
+    "playing",
+    "played"
+   ],
+   "past": "played"
+  },
+  "BUY": {
+   "pos": "verb",
+   "en": [
+    "buy",
+    "buys",
+    "buying",
+    "bought"
+   ],
+   "past": "bought"
+  },
+  "WAIT": {
+   "pos": "verb",
+   "en": [
+    "wait",
+    "waits",
+    "waiting",
+    "waited"
+   ],
+   "past": "waited"
+  },
+  "CALL": {
+   "pos": "verb",
+   "en": [
+    "call",
+    "calls",
+    "calling",
+    "called"
+   ],
+   "past": "called"
+  },
+  "HAVE": {
+   "pos": "verb",
+   "en": [
+    "have",
+    "has",
+    "had",
+    "having"
+   ],
+   "past": "had"
+  },
+  "CAN": {
+   "pos": "modal",
+   "en": [
+    "can",
+    "could",
+    "able"
+   ]
+  },
+  "FINISH": {
+   "pos": "verb",
+   "en": [
+    "finish",
+    "finished",
+    "done",
+    "complete",
+    "completed"
+   ],
+   "past": "finished"
+  },
+  "NAME": {
+   "pos": "noun",
+   "en": [
+    "name",
+    "names"
+   ]
+  },
+  "FRIEND": {
+   "pos": "noun",
+   "en": [
+    "friend",
+    "friends"
+   ]
+  },
+  "FAMILY": {
+   "pos": "noun",
+   "en": [
+    "family"
+   ]
+  },
+  "MOTHER": {
+   "pos": "noun",
+   "en": [
+    "mother",
+    "mom",
+    "mum",
+    "amma"
+   ]
+  },
+  "FATHER": {
+   "pos": "noun",
+   "en": [
+    "father",
+    "dad",
+    "papa"
+   ]
+  },
+  "BROTHER": {
+   "pos": "noun",
+   "en": [
+    "brother",
+    "brothers"
+   ]
+  },
+  "SISTER": {
+   "pos": "noun",
+   "en": [
+    "sister",
+    "sisters"
+   ]
+  },
+  "TEACHER": {
+   "pos": "noun",
+   "en": [
+    "teacher",
+    "teachers",
+    "sir",
+    "madam"
+   ]
+  },
+  "STUDENT": {
+   "pos": "noun",
+   "en": [
+    "student",
+    "students"
+   ]
+  },
+  "DOCTOR": {
+   "pos": "noun",
+   "en": [
+    "doctor",
+    "doctors"
+   ]
+  },
+  "PERSON": {
+   "pos": "noun",
+   "en": [
+    "person",
+    "people",
+    "man",
+    "woman"
+   ]
+  },
+  "DEAF": {
+   "pos": "adj",
+   "en": [
+    "deaf"
+   ]
+  },
+  "HEARING": {
+   "pos": "adj",
+   "en": [
+    "hearing"
+   ]
+  },
+  "SIGN": {
+   "pos": "noun",
+   "en": [
+    "sign",
+    "signs",
+    "signing",
+    "sign language"
+   ]
+  },
+  "SCHOOL": {
+   "pos": "noun",
+   "en": [
+    "school"
+   ],
+   "place": true
+  },
+  "COLLEGE": {
+   "pos": "noun",
+   "en": [
+    "college",
+    "university"
+   ],
+   "place": true
+  },
+  "HOME": {
+   "pos": "noun",
+   "en": [
+    "home",
+    "house"
+   ],
+   "place": true
+  },
+  "OFFICE": {
+   "pos": "noun",
+   "en": [
+    "office"
+   ],
+   "place": true
+  },
+  "HOSPITAL": {
+   "pos": "noun",
+   "en": [
+    "hospital"
+   ],
+   "place": true
+  },
+  "MARKET": {
+   "pos": "noun",
+   "en": [
+    "market",
+    "shop",
+    "store"
+   ],
+   "place": true
+  },
+  "TOILET": {
+   "pos": "noun",
+   "en": [
+    "toilet",
+    "bathroom",
+    "washroom",
+    "restroom"
+   ],
+   "place": true
+  },
+  "WATER": {
+   "pos": "noun",
+   "en": [
+    "water"
+   ]
+  },
+  "FOOD": {
+   "pos": "noun",
+   "en": [
+    "food",
+    "meal",
+    "lunch",
+    "dinner",
+    "breakfast"
+   ]
+  },
+  "TEA": {
+   "pos": "noun",
+   "en": [
+    "tea",
+    "chai"
+   ]
+  },
+  "COFFEE": {
+   "pos": "noun",
+   "en": [
+    "coffee"
+   ]
+  },
+  "BOOK": {
+   "pos": "noun",
+   "en": [
+    "book",
+    "books"
+   ]
+  },
+  "PHONE": {
+   "pos": "noun",
+   "en": [
+    "phone",
+    "mobile"
+   ]
+  },
+  "MONEY": {
+   "pos": "noun",
+   "en": [
+    "money",
+    "rupees",
+    "cost",
+    "price"
+   ]
+  },
+  "BUS": {
+   "pos": "noun",
+   "en": [
+    "bus"
+   ]
+  },
+  "TRAIN": {
+   "pos": "noun",
+   "en": [
+    "train"
+   ]
+  },
+  "AGE": {
+   "pos": "noun",
+   "en": [
+    "age",
+    "old"
+   ]
+  },
+  "GOOD": {
+   "pos": "adj",
+   "en": [
+    "good",
+    "nice",
+    "great",
+    "well"
+   ]
+  },
+  "BAD": {
+   "pos": "adj",
+   "en": [
+    "bad"
+   ]
+  },
+  "HAPPY": {
+   "pos": "adj",
+   "en": [
+    "happy",
+    "glad"
+   ]
+  },
+  "SAD": {
+   "pos": "adj",
+   "en": [
+    "sad",
+    "unhappy"
+   ]
+  },
+  "HUNGRY": {
+   "pos": "adj",
+   "en": [
+    "hungry"
+   ]
+  },
+  "THIRSTY": {
+   "pos": "adj",
+   "en": [
+    "thirsty"
+   ]
+  },
+  "TIRED": {
+   "pos": "adj",
+   "en": [
+    "tired"
+   ]
+  },
+  "SICK": {
+   "pos": "adj",
+   "en": [
+    "sick",
+    "ill",
+    "unwell"
+   ]
+  },
+  "BIG": {
+   "pos": "adj",
+   "en": [
+    "big",
+    "large"
+   ]
+  },
+  "SMALL": {
+   "pos": "adj",
+   "en": [
+    "small",
+    "little"
+   ]
+  },
+  "BEAUTIFUL": {
+   "pos": "adj",
+   "en": [
+    "beautiful",
+    "pretty"
+   ]
+  },
+  "BUSY": {
+   "pos": "adj",
+   "en": [
+    "busy"
+   ]
+  },
+  "FREE": {
+   "pos": "adj",
+   "en": [
+    "free"
+   ]
+  },
+  "HOT": {
+   "pos": "adj",
+   "en": [
+    "hot"
+   ]
+  },
+  "COLD": {
+   "pos": "adj",
+   "en": [
+    "cold"
+   ]
+  },
+  "MORE": {
+   "pos": "adj",
+   "en": [
+    "more",
+    "again"
+   ]
+  },
+  "SAME": {
+   "pos": "adj",
+   "en": [
+    "same",
+    "also",
+    "too"
+   ]
+  },
+  "ONE": {
+   "pos": "number",
+   "en": [
+    "one",
+    "1"
+   ]
+  },
+  "TWO": {
+   "pos": "number",
+   "en": [
+    "two",
+    "2"
+   ]
+  },
+  "THREE": {
+   "pos": "number",
+   "en": [
+    "three",
+    "3"
+   ]
+  },
+  "FOUR": {
+   "pos": "number",
+   "en": [
+    "four",
+    "4"
+   ]
+  },
+  "FIVE": {
+   "pos": "number",
+   "en": [
+    "five",
+    "5"
+   ]
+  }
+ },
+ "phrases": {
+  "_comment": "English phrase -> gloss sequence. Matched before word-level rules (longest match first).",
+  "how are you": [
+   "YOU",
+   "HOW"
+  ],
+  "what is your name": [
+   "YOUR",
+   "NAME",
+   "WHAT"
+  ],
+  "my name is": [
+   "MY",
+   "NAME"
+  ],
+  "nice to meet you": [
+   "MEET",
+   "YOU",
+   "HAPPY"
+  ],
+  "see you later": [
+   "SEE",
+   "YOU",
+   "LATER"
+  ],
+  "see you": [
+   "SEE",
+   "YOU",
+   "LATER"
+  ],
+  "excuse me": [
+   "SORRY"
+  ],
+  "i am fine": [
+   "I",
+   "GOOD"
+  ],
+  "i'm fine": [
+   "I",
+   "GOOD"
+  ],
+  "how old are you": [
+   "YOUR",
+   "AGE",
+   "HOW-MANY"
+  ],
+  "good morning": [
+   "GOOD",
+   "MORNING"
+  ],
+  "good afternoon": [
+   "GOOD",
+   "AFTERNOON"
+  ],
+  "good evening": [
+   "GOOD",
+   "EVENING"
+  ],
+  "good night": [
+   "GOOD",
+   "NIGHT"
+  ]
+ },
+ "gloss_phrases": {
+  "_comment": "Exact gloss sequence -> English, used by gloss-to-text before the general rules.",
+  "YOU HOW": "How are you?",
+  "YOUR NAME WHAT": "What is your name?",
+  "YOU NAME WHAT": "What is your name?",
+  "THANK-YOU": "Thank you.",
+  "GOOD-MORNING": "Good morning.",
+  "GOOD-NIGHT": "Good night.",
+  "SEE YOU LATER": "See you later.",
+  "YOUR AGE HOW-MANY": "How old are you?",
+  "I GOOD": "I am fine.",
+  "GOOD MORNING": "Good morning.",
+  "GOOD AFTERNOON": "Good afternoon.",
+  "GOOD EVENING": "Good evening.",
+  "GOOD NIGHT": "Good night."
+ },
+ "stopwords": [
+  "a",
+  "an",
+  "the",
+  "is",
+  "am",
+  "are",
+  "was",
+  "were",
+  "be",
+  "been",
+  "being",
+  "to",
+  "of",
+  "do",
+  "does",
+  "did",
+  "will",
+  "shall",
+  "would",
+  "should",
+  "it",
+  "its",
+  "at",
+  "in",
+  "on",
+  "for",
+  "with",
+  "and",
+  "or",
+  "but",
+  "so",
+  "very",
+  "much",
+  "really",
+  "just",
+  "there",
+  "here",
+  "some",
+  "any",
+  "from",
+  "by",
+  "about",
+  "as",
+  "into"
+ ]
 }

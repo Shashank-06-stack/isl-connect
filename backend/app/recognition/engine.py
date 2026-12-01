@@ -38,7 +38,8 @@ class EngineConfig:
     mode: str = "auto"                 # auto | isolated | ctc
     confidence_threshold: float = 0.70
     window_frames: int = 24            # frames fed to the isolated classifier (~1.6 s at 15 fps)
-    min_segment_frames: int = 6
+    min_segment_frames: int = 6         # frames before live predictions start
+    min_final_frames: int = 4          # shortest sign still classified when the hands stop (low-fps cameras send few frames)
     end_idle_frames: int = 6           # frames without hands that end a segment
     predict_every: int = 2             # run the classifier every n frames
     smooth_window: int = 4             # number of predictions averaged
@@ -264,7 +265,7 @@ class RecognitionEngine:
     def _finalize(self, mode):
         seg = self.segment[: max(0, len(self.segment) - self.idle)] or self.segment
         commits = []
-        if mode and len(seg) >= self.cfg.min_segment_frames:
+        if mode and len(seg) >= min(self.cfg.min_segment_frames, self.cfg.min_final_frames):
             arr = np.stack(seg)
             if mode == "ctc":
                 for g, conf, *_ in self.ctc.decode(arr, aspect=self.aspect):

@@ -32,10 +32,10 @@
       "type": "skeletal",
       "file": "skeletal/AFTERNOON.json",
       "verified": false,
-      "description": "Real recording from the INCLUDE dataset",
-      "source": "public-dataset-recording",
-      "author": "INCLUDE (Sridhar et al., ACM MM 2020, CC BY 4.0)",
-      "updated_at": "2026-11-29T19:49:54"
+      "description": "Recorded in this app by the project owner",
+      "source": "captured-landmarks",
+      "author": "",
+      "updated_at": "2026-12-01T06:49:56"
     },
     "ALIVE": {
       "type": "skeletal",

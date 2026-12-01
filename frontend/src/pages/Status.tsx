@@ -250,7 +250,7 @@ export default function Status() {
                     <span>Automatic fine-tune every</span>
                   </label>
                   <select value={auto.interval_hours} disabled={!auto.enabled} onChange={e => updateAuto({ interval_hours: Number(e.target.value) })}>
-                    {[6, 12, 24, 48, 168].map(h => <option key={h} value={h}>{h === 168 ? 'week' : `${h} hours`}</option>)}
+                    {[1 / 6, 1, 6, 12, 24, 48, 168].map(h => <option key={h} value={h}>{h < 1 ? '10 minutes' : h === 1 ? 'hour' : h === 168 ? 'week' : `${h} hours`}</option>)}
                   </select>
                 </div>
                 <p className="muted small mt-sm">

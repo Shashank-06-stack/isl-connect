@@ -16,7 +16,7 @@ from ml.paths import BACKEND_DIR
 from . import model_registry, training_jobs
 
 STATE_FILE = BACKEND_DIR / "data" / "auto_finetune.json"
-CHECK_EVERY_S = 600  # how often the scheduler wakes up (also the retry delay when the camera is in use)
+CHECK_EVERY_S = 120  # how often the scheduler wakes up (also the retry delay when the camera is in use)
 DEFAULTS = {"enabled": True, "interval_hours": 24.0, "last_run": None, "last_fingerprint": None,
             "last_result": None, "last_checked": None, "next_reason": None}
 
@@ -78,7 +78,7 @@ def configure(enabled: bool | None = None, interval_hours: float | None = None) 
     if enabled is not None:
         st["enabled"] = bool(enabled)
     if interval_hours is not None:
-        st["interval_hours"] = float(min(max(interval_hours, 1.0), 720.0))
+        st["interval_hours"] = float(min(max(interval_hours, 0.1), 720.0))  # at least 6 minutes
     _save(st)
     return status()
 
