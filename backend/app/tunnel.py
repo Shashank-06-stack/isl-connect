@@ -54,7 +54,9 @@ def _launch(local_url: str, on_url):
     def read():
         global public_url
         for line in proc.stdout:
-            m = re.search(r"https://[a-z0-9-]+\.trycloudflare\.com", line)
+            # quick-tunnel links look like https://word-word-word-word.trycloudflare.com; error messages mention
+            # https://api.trycloudflare.com, which is not a link
+            m = re.search(r"https://(?!api\.)[a-z0-9]+(?:-[a-z0-9]+)+\.trycloudflare\.com", line)
             if m and not public_url:
                 public_url = m.group(0)
                 URL_FILE.write_text(public_url, encoding="utf-8")
