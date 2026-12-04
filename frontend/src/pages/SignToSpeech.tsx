@@ -18,6 +18,20 @@ interface Turn { id: number; glosses: string[]; text: string; at: string; fallba
 
 let nextId = 1
 
+/** Hands lowered: no hand in view, or every visible wrist down near the hips (well below the signing space). */
+function handsLowered(m: FrameMessage): boolean {
+  const lh = m.landmarks?.left_hand, rh = m.landmarks?.right_hand
+  if (!lh && !rh) return true
+  const p = m.landmarks?.pose
+  if (!p || (p[11]?.[2] ?? 0) < 0.5 || (p[12]?.[2] ?? 0) < 0.5) return false
+  const a = m.aspect || 9 / 16 // y is normalised by height, x by width
+  const sw = Math.abs(p[11][0] - p[12][0])
+  if (sw < 1e-3) return false
+  const shY = ((p[11][1] + p[12][1]) / 2) * a
+  const low = (h: typeof lh) => !h || (h[0][1] * a - shY) / sw > 1.2
+  return low(lh) && low(rh)
+}
+
 export default function SignToSpeech() {
   const { status: sys } = useSystem()
   const cam = useCamera()
@@ -26,12 +40,23 @@ export default function SignToSpeech() {
   const [live, setLive] = useState<LivePrediction | null>(null)
   const [partial, setPartial] = useState<string[]>([])
   const [engineState, setEngineState] = useState<string>('idle')
+  const [lowered, setLowered] = useState(false)
   const [entries, setEntries] = useState<Entry[]>([])
   const [result, setResult] = useState<GlossToTextResult | null>(null)
   const [nlpError, setNlpError] = useState<string | null>(null)
   const [turns, setTurns] = useState<Turn[]>([])
   const [copied, setCopied] = useState(false)
-  const [autoSpeak, setAutoSpeak] = useState(false)
+  const [autoSpeak, setAutoSpeak] = useState(() => {
+    try { return localStorage.getItem('isl.autoSpeak') !== '0' } catch { return true }
+  })
+  // continuous conversation: a longer pause finishes the sentence (spoken + saved) and starts the next one
+  const [autoSentence, setAutoSentence] = useState(() => {
+    try { return localStorage.getItem('isl.autoSentence') !== '0' } catch { return true }
+  })
+  const [pauseSec, setPauseSec] = useState(() => {
+    try { return Number(localStorage.getItem('isl.sentencePause')) || 2 } catch { return 2 }
+  })
+  const remember = (k: string, v: string) => { try { localStorage.setItem(k, v) } catch { /* storage unavailable */ } }
   const [showOverlay, setShowOverlay] = useState(true)
   const [showCaptions, setShowCaptions] = useState(() => {
     try { return localStorage.getItem('isl.captions') !== '0' } catch { return true }
@@ -47,6 +72,7 @@ export default function SignToSpeech() {
     setLandmarks(m.landmarks)
     setHands({ left: m.hands.left, right: m.hands.right, pose: m.pose })
     setEngineState(m.state ?? 'idle')
+    setLowered(handsLowered(m))
     // framing hint, smoothed so it does not flicker (shown after ~1 s, hidden after ~1 s)
     const f = framingScore.current
     f.too_close = Math.max(0, Math.min(20, f.too_close + (m.framing === 'too_close' ? 1 : -1)))
@@ -75,11 +101,59 @@ export default function SignToSpeech() {
   }, [glosses])
 
   useEffect(() => {
-    if (autoSpeak && pendingSpeak.current && result?.text) {
+    if (autoSpeak && !autoSentence && pendingSpeak.current && result?.text) {
       pendingSpeak.current = false
       tts.speak(result.text)
     }
-  }, [result, autoSpeak, tts])
+  }, [result, autoSpeak, autoSentence, tts])
+
+  // finish the sentence after a pause: translate, speak, keep it in the conversation, start a new sentence
+  const entriesRef = useRef(entries)
+  entriesRef.current = entries
+  // the speech hook returns a new object on every render (about 12 times a second while the camera runs);
+  // reading it through a ref keeps finishSentence stable, otherwise the pause timers below restart forever
+  const ttsRef = useRef(tts)
+  ttsRef.current = tts
+  const finishing = useRef(false)
+  const finishSentence = useCallback(async (speak: boolean) => {
+    const done = entriesRef.current
+    if (!done.length || finishing.current) return
+    finishing.current = true
+    try {
+      const gl = done.map(e => e.gloss)
+      const r = await api.glossToText(gl)
+      if (!r.text) return
+      const ids = new Set(done.map(e => e.id))
+      setTurns(t => [{ id: nextId++, glosses: gl, text: r.text, at: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), fallback: r.is_fallback }, ...t])
+      setEntries(cur => cur.filter(e => !ids.has(e.id))) // signs made meanwhile start the next sentence
+      setFlash(r.text)
+      if (speak) ttsRef.current.speak(r.text)
+    } catch (e) {
+      setNlpError((e as Error).message)
+    } finally {
+      finishing.current = false
+    }
+  }, [])
+  const [flash, setFlash] = useState<string | null>(null)
+  useEffect(() => {
+    if (!flash) return
+    const id = setTimeout(() => setFlash(null), 5000)
+    return () => clearTimeout(id)
+  }, [flash])
+  const [countdown, setCountdown] = useState(false)
+  useEffect(() => {
+    setCountdown(false)
+    if (!autoSentence || cam.status !== 'on' || engineState === 'signing' || !entries.length) return
+    const show = setTimeout(() => setCountdown(true), 300)
+    const id = setTimeout(() => { setCountdown(false); finishSentence(autoSpeak) }, pauseSec * 1000)
+    return () => { clearTimeout(id); clearTimeout(show) }
+  }, [autoSentence, cam.status, engineState, entries, pauseSec, autoSpeak, finishSentence])
+  // hands lowered: the sentence is finished straight away (once the last sign has been recognised)
+  useEffect(() => {
+    if (!autoSentence || cam.status !== 'on' || !lowered || engineState === 'signing' || !entries.length) return
+    const id = setTimeout(() => { setCountdown(false); finishSentence(autoSpeak) }, 400)
+    return () => clearTimeout(id)
+  }, [autoSentence, cam.status, lowered, engineState, entries, autoSpeak, finishSentence])
 
   const stopCamera = () => { cam.stop(); setLandmarks(null); setLive(null) }
   const clear = () => { setEntries([]); setResult(null); stream.reset(); tts.stop() }
@@ -118,7 +192,7 @@ export default function SignToSpeech() {
       <div className="page-head">
         <div>
           <h1><Hand size={26} /> Sign to Speech</h1>
-          <p className="muted">Sign in front of the camera. Recognised signs build up into a sentence that can be read and spoken aloud.</p>
+          <p className="muted">Sign in front of the camera, one sign after another. Lower your hands when the sentence is done: it is spoken aloud, saved in the conversation, and the next sentence starts.</p>
         </div>
       </div>
 
@@ -179,6 +253,10 @@ export default function SignToSpeech() {
                       </div>
                       {result?.text && <div className="cam-english">{result.text}</div>}
                     </div>
+                  )}
+                  {/* the sentence just finished stays on screen for a moment */}
+                  {entries.length === 0 && partial.length === 0 && flash && (
+                    <div className="cam-captions" aria-live="polite"><div className="cam-english">{flash}</div></div>
                   )}
                 </>
               )}
@@ -278,7 +356,9 @@ export default function SignToSpeech() {
           <Card
             title="Recognised ISL gloss"
             icon={<Hand size={18} />}
-            subtitle="Signs are added once, when recognised with enough confidence"
+            subtitle={autoSentence
+              ? countdown ? 'Finishing the sentence…' : `Sign one sign after another, then lower your hands (or pause ${pauseSec} s): the sentence is spoken and saved`
+              : 'Signs are added once, when recognised with enough confidence'}
             actions={<>
               <button className="icon-btn" onClick={undo} disabled={!entries.length} aria-label="Undo last sign" title="Undo last"><Undo2 size={17} /></button>
               <button className="icon-btn" onClick={clear} disabled={!entries.length} aria-label="Clear" title="Clear"><Eraser size={17} /></button>
@@ -329,7 +409,17 @@ export default function SignToSpeech() {
                 <button className="btn secondary" onClick={commitTurn} disabled={!result?.text}><MessageSquarePlus size={16} /> Add to conversation</button>
               </div>
               <div className="row gap wrap mt-sm">
-                <label className="switch"><input type="checkbox" checked={autoSpeak} onChange={e => setAutoSpeak(e.target.checked)} /><span>Auto-speak when the signer pauses</span></label>
+                <label className="switch" title="Sign several signs in a row; a longer pause ends the sentence, which is spoken and saved, and the next sentence starts">
+                  <input type="checkbox" checked={autoSentence} onChange={e => { setAutoSentence(e.target.checked); remember('isl.autoSentence', e.target.checked ? '1' : '0') }} />
+                  <span>Continuous conversation</span>
+                </label>
+                {autoSentence && (
+                  <select className="select sm" value={pauseSec} aria-label="Pause that ends a sentence"
+                    onChange={e => { setPauseSec(+e.target.value); remember('isl.sentencePause', e.target.value) }}>
+                    {[1.5, 2, 3, 4, 5].map(s => <option key={s} value={s}>sentence ends after a {s} s pause</option>)}
+                  </select>
+                )}
+                <label className="switch"><input type="checkbox" checked={autoSpeak} onChange={e => { setAutoSpeak(e.target.checked); remember('isl.autoSpeak', e.target.checked ? '1' : '0') }} /><span>{autoSentence ? 'Speak each finished sentence' : 'Auto-speak when the signer pauses'}</span></label>
                 {tts.voices.length > 0 && (
                   <select className="select sm" value={tts.voiceURI} onChange={e => tts.setVoiceURI(e.target.value)} aria-label="Voice">
                     {tts.voices.map(v => <option key={v.voiceURI} value={v.voiceURI}>{v.name} ({v.lang})</option>)}

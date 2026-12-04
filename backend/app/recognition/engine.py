@@ -27,6 +27,7 @@ Labels starting with "_" (e.g. "_IDLE") are background classes and are never com
 """
 from __future__ import annotations
 
+import time
 from collections import deque
 from dataclasses import asdict, dataclass, fields
 
@@ -53,6 +54,21 @@ class EngineConfig:
     rest_still_motion: float = 0.012   # mean wrist motion per frame (shoulder widths) counted as still
     ctc_partial_every: int = 6
     spelling: bool = False             # fingerspelling mode: use the hand-shape alphabet model
+    # continuous signing (several signs without lowering the hands)
+    cut_after_commit: bool = True      # after a sign is committed, classify only the frames that follow it...
+    cut_below_fps: float = 10.0        # ...but only on slow streams (phones); at laptop frame rates the plain window is better
+    cut_min_frames: int = 10           # frames after the cut before the next sign is classified
+    # very slow streams (e.g. a phone on weak mobile data): each frame covers so much time that waiting for
+    # the usual number of frames makes recognition lag by seconds, so decide on fewer frames
+    slow_below_fps: float = 6.0
+    slow_predict_every: int = 1        # classify every frame instead of every other one
+    slow_stable: int = 3               # agreeing predictions needed to commit (2 below 4 fps)
+    slow_cut_min_frames: int = 5       # frames after a committed sign before the next one is classified
+    slow_tail_min_frames: int = 6      # shortest leftover worth classifying when the hands stop
+    next_extra_stable: int = 1         # extra agreeing predictions needed for the 2nd, 3rd... sign of a run
+    no_repeat_in_run: bool = True      # the same sign twice in a row only after a pause (a long sign often commits twice)
+    tail_threshold: float = 0.70       # >0: when the hands stop, a sign left after the last commit is still classified
+    tail_min_frames: int = 12          # shortest leftover worth classifying
 
     def update(self, data: dict):
         names = {f.name: f.type for f in fields(self)}
@@ -80,6 +96,9 @@ class RecognitionEngine:
         self.aspect: float | None = None
         self.resting = False
         self._wrists: deque = deque(maxlen=32)
+        self.fps: float | None = None  # measured stream frame rate
+        self._last_t = 0.0
+        self._dt: float | None = None
         self.reset()
 
     # ------------------------------------------------------------------ state
@@ -99,6 +118,7 @@ class RecognitionEngine:
         self.last_top = None
         self.blocked_label = None  # label committed in this segment, blocked until a different sign appears
         self.segment_commits = 0
+        self.cut = 0  # index in the segment where the last committed sign was recognised
         self.partial: list[str] = []
 
     def set_models(self, isolated, ctc, alphabet=None):
@@ -170,10 +190,31 @@ class RecognitionEngine:
         return True
 
     # ------------------------------------------------------------------ main
-    def step(self, raw: np.ndarray, hands_present: bool, aspect: float | None = None) -> dict:
+    def _track_fps(self, fps: float | None):
+        now = time.monotonic()
+        if fps:
+            self.fps = fps
+        elif self._last_t:
+            dt = now - self._last_t
+            if dt < 1.0:  # frames can arrive in bursts: average the interval, not the rate
+                self._dt = dt if self._dt is None else 0.95 * self._dt + 0.05 * dt
+                self.fps = 1 / max(self._dt, 1e-3)
+        self._last_t = now
+
+    @property
+    def _cutting(self) -> bool:
+        return self.cfg.cut_after_commit and self.fps is not None and self.fps < self.cfg.cut_below_fps
+
+    @property
+    def _slow(self) -> bool:
+        return self.fps is not None and self.fps < self.cfg.slow_below_fps
+
+    def step(self, raw: np.ndarray, hands_present: bool, aspect: float | None = None, fps: float | None = None) -> dict:
         """aspect = frame height / width; models trained with aspect correction use it to undo the
-        stretching between the camera's aspect ratio and the training videos'."""
+        stretching between the camera's aspect ratio and the training videos'. fps: the stream's frame rate
+        (measured from the call times when not given)."""
         self.frame_idx += 1
+        self._track_fps(fps)
         if aspect:
             self.aspect = aspect
         mode = self.effective_mode
@@ -200,7 +241,8 @@ class RecognitionEngine:
             segment_ended = True
 
         if self.active and mode and len(self.segment) >= self.cfg.min_segment_frames:
-            if mode == "isolated" and self.frame_idx % self.cfg.predict_every == 0:
+            every = self.cfg.slow_predict_every if self._slow else self.cfg.predict_every
+            if mode == "isolated" and self.frame_idx % max(1, every) == 0:
                 live, c = self._isolated_step()
                 commits += c
             elif mode == "ctc" and self.frame_idx % self.cfg.ctc_partial_every == 0:
@@ -220,7 +262,13 @@ class RecognitionEngine:
 
     # -------------------------------------------------------------- isolated
     def _isolated_step(self):
-        window = np.stack(self.segment[-self.cfg.window_frames:])
+        start = max(0, len(self.segment) - self.cfg.window_frames)
+        if self._cutting and self.segment_commits:
+            # the frames before the cut belong to the sign already committed: keep them out of the window
+            start = max(start, self.cut)
+            if len(self.segment) - start < (self.cfg.slow_cut_min_frames if self._slow else self.cfg.cut_min_frames):
+                return None, []
+        window = np.stack(self.segment[start:])
         probs = self.isolated.predict_proba(window, aspect=self.aspect)
         self.history.append(probs)
         smoothed = np.mean(self.history, axis=0)
@@ -236,7 +284,9 @@ class RecognitionEngine:
             # previously committed sign may legitimately be repeated afterwards
             self.blocked_label = None
         commits = []
-        if (conf >= self.cfg.confidence_threshold and self.stable >= self.cfg.stable_predictions
+        base = (max(2, self.cfg.slow_stable - (self.fps < 4)) if self._slow else self.cfg.stable_predictions)
+        need = base + (self.cfg.next_extra_stable if self.segment_commits else 0)
+        if (conf >= self.cfg.confidence_threshold and self.stable >= need
                 and not self._is_duplicate(label)):
             commits.append(self._commit(label, conf, "isolated"))
             self.history.clear()
@@ -249,6 +299,8 @@ class RecognitionEngine:
     def _is_duplicate(self, label: str) -> bool:
         if label.startswith("_"):
             return True
+        if self.cfg.no_repeat_in_run and self.segment_commits and label == self.last_commit_label:
+            return True
         if label == self.blocked_label:
             return (self.frame_idx - self.last_commit_frame) < self.cfg.repeat_cooldown_frames
         return False
@@ -259,6 +311,7 @@ class RecognitionEngine:
         self.last_commit_frame = self.frame_idx
         self.blocked_label = label
         self.segment_commits += 1
+        self.cut = len(self.segment)
         return {"gloss": label, "confidence": round(float(conf), 4), "source": source, "frame": self.frame_idx}
 
     # --------------------------------------------------------------- segment end
@@ -278,5 +331,12 @@ class RecognitionEngine:
                 label, conf, _ = self.isolated.predict(arr, aspect=self.aspect)
                 if conf >= self.cfg.segment_threshold and not label.startswith("_"):
                     commits.append(self._commit(label, conf, "isolated-segment"))
+            elif self.cfg.tail_threshold > 0 and len(seg) - self.cut >= (
+                    self.cfg.slow_tail_min_frames if self._slow else self.cfg.tail_min_frames):
+                # continuous signing: the last sign of a run often ends before it was committed live
+                label, conf, _ = self.isolated.predict(np.stack(seg[self.cut:]), aspect=self.aspect)
+                if (conf >= self.cfg.tail_threshold and not label.startswith("_")
+                        and label != self.last_commit_label):
+                    commits.append(self._commit(label, conf, "isolated-tail"))
         self._end_segment()
         return commits

@@ -130,6 +130,29 @@ export function computeFraming(anim: SkeletalAnimation | null): Framing {
   return { cx: med(cxs, 0.5), cy: med(cys, 0.46), sw: med(sws, 0.2) }
 }
 
+/**
+ * Smooth hand-over between two signs: `a` (drawn with framing fa) eases into `b` (framing fb). Every sign is
+ * recorded at its own place and size in the image, so `a` is first moved into b's framing; the result is in
+ * b's coordinates and is drawn with fb.
+ */
+export function blendFrames(a: SkeletalFrame, fa: Framing, b: SkeletalFrame, fb: Framing, u: number): SkeletalFrame {
+  const k = fb.sw / Math.max(fa.sw, 1e-6)
+  const move = (pts: Point[] | null) => pts && pts.map(p => {
+    const q = [...p]
+    q[0] = (p[0] - fa.cx) * k + fb.cx
+    q[1] = (p[1] - fa.cy) * k + fb.cy
+    if (q.length > 2) q[2] = (p[2] ?? 0) * k
+    return q
+  })
+  const s = Math.min(1, Math.max(0, u))
+  const e = s * s * (3 - 2 * s) // ease in and out
+  return {
+    pose: lerpPts(move(a.pose), b.pose, e),
+    left_hand: lerpPts(move(a.left_hand), b.left_hand, e),
+    right_hand: lerpPts(move(a.right_hand), b.right_hand, e),
+  }
+}
+
 /* -------------------------------------------------------------- avatar */
 export interface AvatarTheme { skin: string; skinShade: string; shirt: string; shirtShade: string; hair: string; bg: string; line: string }
 export const DEFAULT_THEME: AvatarTheme = {

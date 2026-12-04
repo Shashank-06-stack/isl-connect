@@ -62,47 +62,60 @@ export function useSpeechRecognition(onFinal: (text: string) => void) {
   const recRef = useRef<AnyRecognition>(null)
   const onFinalRef = useRef(onFinal)
   onFinalRef.current = onFinal
+  // live mode: browsers end recognition after a silence or about a minute; restart it until stop() is called
+  const keepAlive = useRef(false)
 
   const stop = useCallback(() => {
+    keepAlive.current = false
     recRef.current?.stop()
   }, [])
 
-  const start = useCallback((lang = 'en-IN') => {
+  const start = useCallback((lang = 'en-IN', live = false) => {
     if (!supported) return
+    keepAlive.current = live
     setError(null)
-    const rec = new Ctor()
-    rec.lang = lang
-    rec.interimResults = true
-    rec.continuous = true
-    rec.onresult = (ev: AnyRecognition) => {
-      let partial = ''
-      for (let i = ev.resultIndex; i < ev.results.length; i++) {
-        const r = ev.results[i]
-        if (r.isFinal) onFinalRef.current(r[0].transcript.trim())
-        else partial += r[0].transcript
+    const begin = () => {
+      const rec = new Ctor()
+      rec.lang = lang
+      rec.interimResults = true
+      rec.continuous = true
+      rec.onresult = (ev: AnyRecognition) => {
+        let partial = ''
+        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+          const r = ev.results[i]
+          if (r.isFinal) onFinalRef.current(r[0].transcript.trim())
+          else partial += r[0].transcript
+        }
+        setInterim(partial)
       }
-      setInterim(partial)
-    }
-    rec.onerror = (ev: AnyRecognition) => {
-      const map: Record<string, string> = {
-        'not-allowed': 'Microphone permission was denied.',
-        'no-speech': 'No speech detected. Try again.',
-        'network': 'Speech recognition needs a network connection in this browser.',
-        'audio-capture': 'No microphone found.',
+      rec.onerror = (ev: AnyRecognition) => {
+        // silence is normal in live mode: just keep listening
+        if (keepAlive.current && (ev.error === 'no-speech' || ev.error === 'aborted')) return
+        const map: Record<string, string> = {
+          'not-allowed': 'Microphone permission was denied.',
+          'no-speech': 'No speech detected. Try again.',
+          'network': 'Speech recognition needs a network connection in this browser.',
+          'audio-capture': 'No microphone found.',
+        }
+        keepAlive.current = false
+        setError(map[ev.error] ?? `Speech recognition error: ${ev.error}`)
+        setState('error')
       }
-      setError(map[ev.error] ?? `Speech recognition error: ${ev.error}`)
-      setState('error')
+      rec.onend = () => {
+        setInterim('')
+        if (keepAlive.current && recRef.current === rec) {
+          try { begin(); return } catch { keepAlive.current = false }
+        }
+        setState(s => (s === 'error' ? s : 'idle'))
+      }
+      recRef.current = rec
+      rec.start()
+      setState('listening')
     }
-    rec.onend = () => {
-      setInterim('')
-      setState(s => (s === 'error' ? s : 'idle'))
-    }
-    recRef.current = rec
-    rec.start()
-    setState('listening')
+    begin()
   }, [Ctor, supported])
 
-  useEffect(() => () => recRef.current?.abort?.(), [])
+  useEffect(() => () => { keepAlive.current = false; recRef.current?.abort?.() }, [])
 
   return { supported, state, interim, error, start, stop }
 }

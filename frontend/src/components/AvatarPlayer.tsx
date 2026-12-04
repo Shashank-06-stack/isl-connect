@@ -1,7 +1,7 @@
 import { AlertTriangle, BadgeCheck, Database, Pause, Play, RotateCcw, ShieldAlert, SkipBack, SkipForward } from 'lucide-react'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { loadSkeletal } from '../lib/api'
-import { animDuration, computeFraming, frameTimes, neutralFrame, sampleAnimation, trueProportions, type Framing } from '../lib/draw'
+import { animDuration, blendFrames, computeFraming, frameTimes, neutralFrame, sampleAnimation, trueProportions, type Framing } from '../lib/draw'
 import type { PlaylistItem, SignAsset, SkeletalAnimation, SkeletalFrame } from '../lib/types'
 import AvatarCanvas from './AvatarCanvas'
 
@@ -21,7 +21,8 @@ interface Step {
 }
 
 const MISSING_MS = 1700
-const GAP_MS = 320
+const GAP_MS = 200    // hold at the end of a sign
+const BLEND_MS = 300  // ease from the previous sign's last pose into the next sign (no jumps)
 const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5]
 
 export function buildSteps(items: PlaylistItem[]): Step[] {
@@ -42,9 +43,11 @@ interface Props {
   items: PlaylistItem[]
   autoPlay?: boolean
   onActiveItem?: (index: number | null) => void
+  /** called when the whole playlist has been signed (used to play queued sentences one after another) */
+  onFinished?: () => void
 }
 
-export default function AvatarPlayer({ items, autoPlay = true, onActiveItem }: Props) {
+export default function AvatarPlayer({ items, autoPlay = true, onActiveItem, onFinished }: Props) {
   const steps = useMemo(() => buildSteps(items), [items])
   const [idx, setIdx] = useState(0)
   const [t, setT] = useState(0) // ms elapsed in current step
@@ -80,6 +83,15 @@ export default function AvatarPlayer({ items, autoPlay = true, onActiveItem }: P
   }, [steps, autoPlay])
 
   useEffect(() => { onActiveItem?.(step && (playing || t > 0) ? step.itemIndex : null) }, [step, playing, t, onActiveItem])
+
+  const onFinishedRef = useRef(onFinished)
+  onFinishedRef.current = onFinished
+  useEffect(() => { if (finished) onFinishedRef.current?.() }, [finished])
+
+  // fetch every animation of the sentence up front, so the avatar never waits between signs
+  useEffect(() => {
+    for (const s of steps) if (s.asset?.type === 'skeletal' && s.asset.url) loadSkeletal(s.asset.url).catch(() => undefined)
+  }, [steps])
 
   // load skeletal data for the current step
   useEffect(() => {
@@ -144,11 +156,30 @@ export default function AvatarPlayer({ items, autoPlay = true, onActiveItem }: P
     setPlaying(p => !p)
   }
 
-  // frame to draw
-  const frame = kind === 'skeletal' && anim
-    ? sampleAnimation(anim, frameTimes(anim), Math.min(t, duration) / 1000)
-    : neutralFrame()
-  const framing = useMemo(() => computeFraming(anim), [anim])
+  // frame to draw: each sign eases in from the last pose shown, and the pose is held while a sign loads
+  const animFraming = useMemo(() => computeFraming(anim), [anim])
+  const lastDrawn = useRef<{ f: SkeletalFrame; fr: Framing } | null>(null)
+  const blendFrom = useRef<{ f: SkeletalFrame; fr: Framing } | null>(null)
+  const stepKey = useRef<{ steps: Step[]; idx: number } | null>(null)
+  if (stepKey.current?.steps !== steps || stepKey.current.idx !== idx) {
+    stepKey.current = { steps, idx }
+    blendFrom.current = lastDrawn.current
+  }
+  let frame: SkeletalFrame
+  let framing: Framing
+  if (kind === 'skeletal' && anim) {
+    const cur = sampleAnimation(anim, frameTimes(anim), Math.min(t, duration) / 1000)
+    const from = blendFrom.current
+    frame = from && t < BLEND_MS ? blendFrames(from.f, from.fr, cur, animFraming, t / BLEND_MS) : cur
+    framing = animFraming
+  } else if (kind === 'skeletal' && !animError && lastDrawn.current) {
+    frame = lastDrawn.current.f
+    framing = lastDrawn.current.fr
+  } else {
+    frame = neutralFrame()
+    framing = animFraming
+  }
+  lastDrawn.current = { f: frame, fr: framing }
 
   const stepFrac = kind === 'video' ? videoFrac : duration ? Math.min(1, t / duration) : 0
   const overall = steps.length ? (idx + (finished ? 1 : stepFrac)) / steps.length : 0
